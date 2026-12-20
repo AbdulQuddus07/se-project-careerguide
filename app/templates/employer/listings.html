@@ -1,0 +1,54 @@
+{% extends "layouts/employer.html" %}
+{% from "components/badges.html" import open_badge %}
+{% from "components/cards.html" import empty_state %}
+
+{% block title %}My {{ kind }} | CareerGuide{% endblock %}
+
+{% block role_content %}
+  {% if not current_user.is_verified %}
+    <div class="alert alert-warning" role="status">Your company account is waiting for administrator verification. You can post once it is verified.</div>
+  {% endif %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">My {{ kind }}</h2>
+    {% if current_user.is_verified %}
+      <a class="btn btn-primary" href="{{ url_for('employer.listing_new', kind=kind) }}">Post {{ 'a job' if kind == 'jobs' else 'an internship' }}</a>
+    {% endif %}
+  </div>
+  {% if items %}
+    <div class="panel-card p-0">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead><tr><th>Title</th><th>Status</th><th>Posted</th><th>Applicants</th><th class="text-end">Actions</th></tr></thead>
+          <tbody>
+            {% for item in items %}
+              <tr>
+                <td><strong>{{ item.title }}</strong><br><span class="small text-muted">{{ item.location }}</span></td>
+                <td>{{ open_badge(item.is_active) }}</td>
+                <td>{{ item.created_at.strftime('%d %b %Y') }}</td>
+                <td>{% if counts.get(item.id, 0) %}<a href="{{ url_for('employer.applications', kind=kind, listing=item.id) }}">{{ counts[item.id] }}</a>{% else %}0{% endif %}</td>
+                <td class="text-end">
+                  {% if current_user.is_verified %}
+                    <div class="d-inline-flex gap-1 flex-wrap justify-content-end">
+                      <a class="btn btn-outline-primary btn-sm" href="{{ url_for('employer.listing_edit', kind=kind, listing_id=item.id) }}">Edit</a>
+                      <form method="post" action="{{ url_for('employer.listing_toggle', kind=kind, listing_id=item.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-outline-secondary btn-sm" type="submit">{{ "Close" if item.is_active else "Reopen" }}</button>
+                      </form>
+                      <form method="post" action="{{ url_for('employer.listing_delete', kind=kind, listing_id=item.id) }}"
+                            data-confirm="Delete this listing? Its {{ counts.get(item.id, 0) }} application(s) will be removed too.">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+                      </form>
+                    </div>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    {{ empty_state("Nothing posted yet", "Your " ~ kind ~ " will appear here.") }}
+  {% endif %}
+{% endblock %}

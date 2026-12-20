@@ -1,0 +1,213 @@
+{
+  "data_label": "Sample data: illustrative career and skill reference records.",
+  "skills": [
+    {"name": "Python", "category": "technical"},
+    {"name": "JavaScript", "category": "technical"},
+    {"name": "Git", "category": "technical"},
+    {"name": "HTML", "category": "technical"},
+    {"name": "CSS", "category": "technical"},
+    {"name": "SQL", "category": "technical"},
+    {"name": "Excel", "category": "technical"},
+    {"name": "Statistics", "category": "technical"},
+    {"name": "Networking", "category": "technical"},
+    {"name": "Linux", "category": "technical"},
+    {"name": "Cybersecurity", "category": "technical"},
+    {"name": "Machine Learning", "category": "technical"},
+    {"name": "UI/UX", "category": "technical"},
+    {"name": "Figma", "category": "technical"},
+    {"name": "Testing", "category": "technical"},
+    {"name": "Docker", "category": "technical"},
+    {"name": "Business Analysis", "category": "technical"},
+    {"name": "Mobile Development", "category": "technical"},
+    {"name": "Analytics", "category": "technical"},
+    {"name": "Java", "category": "technical"},
+    {"name": "C++", "category": "technical"},
+    {"name": "React", "category": "technical"},
+    {"name": "Node.js", "category": "technical"},
+    {"name": "PHP", "category": "technical"},
+    {"name": "REST APIs", "category": "technical"},
+    {"name": "Cloud Computing", "category": "technical"},
+    {"name": "Agile/Scrum", "category": "technical"},
+    {"name": "Data Visualization", "category": "technical"},
+    {"name": "Penetration Testing", "category": "technical"},
+    {"name": "Django", "category": "technical"},
+    {"name": "Flask", "category": "technical"},
+    {"name": "PostgreSQL", "category": "technical"},
+    {"name": "MySQL", "category": "technical"},
+    {"name": "TypeScript", "category": "technical"},
+    {"name": "AWS", "category": "technical"},
+    {"name": "Azure", "category": "technical"},
+    {"name": "Power BI", "category": "technical"},
+    {"name": "Tableau", "category": "technical"},
+    {"name": "CI/CD", "category": "technical"},
+    {"name": "Bash", "category": "technical"},
+    {"name": "Kubernetes", "category": "technical"},
+    {"name": "TensorFlow", "category": "technical"},
+    {"name": "Pandas", "category": "technical"},
+    {"name": "NumPy", "category": "technical"},
+    {"name": "API Security", "category": "technical"},
+    {"name": "Shell Scripting", "category": "technical"},
+    {"name": "Android Development", "category": "technical"},
+    {"name": "Kotlin", "category": "technical"},
+    {"name": "SEO", "category": "technical"},
+    {"name": "Google Analytics", "category": "technical"},
+    {"name": "Power Query", "category": "technical"},
+    {"name": "Database Management", "category": "technical"},
+    {"name": "Digital Marketing", "category": "technical"},
+    {"name": "Communication", "category": "soft"},
+    {"name": "Teamwork", "category": "soft"},
+    {"name": "Problem Solving", "category": "soft"},
+    {"name": "Critical Thinking", "category": "soft"},
+    {"name": "Time Management", "category": "soft"},
+    {"name": "Leadership", "category": "soft"},
+    {"name": "Adaptability", "category": "soft"},
+    {"name": "Creativity", "category": "soft"},
+    {"name": "Presentation Skills", "category": "soft"}
+  ],
+  "careers": [
+    {
+      "title": "Software Developer", "category": "Technology",
+      "description": "Build applications and software systems.",
+      "salary_min": 80000, "salary_max": 300000,
+      "required_skills": [
+        {"name": "Python", "weight": 1.3}, {"name": "Java", "weight": 1.2},
+        {"name": "C++", "weight": 1.1}, {"name": "Git", "weight": 1.0},
+        {"name": "REST APIs", "weight": 1.2}, {"name": "Problem Solving", "weight": 1.0},
+        {"name": "Teamwork", "weight": 0.8}
+      ]
+    },
+    {
+      "title": "Web Developer", "category": "Technology",
+      "description": "Create responsive websites and web applications.",
+      "salary_min": 70000, "salary_max": 250000,
+      "required_skills": [
+        {"name": "HTML", "weight": 1.2}, {"name": "CSS", "weight": 1.2},
+        {"name": "JavaScript", "weight": 1.3}, {"name": "React", "weight": 1.2},
+        {"name": "Node.js", "weight": 1.1}, {"name": "REST APIs", "weight": 1.0},
+        {"name": "Creativity", "weight": 0.8}, {"name": "Communication", "weight": 0.7}
+      ]
+    },
+    {
+      "title": "Data Analyst", "category": "Data",
+      "description": "Turn data into actionable business insights.",
+      "salary_min": 90000, "salary_max": 280000,
+      "required_skills": [
+        {"name": "SQL", "weight": 1.3}, {"name": "Excel", "weight": 1.1},
+        {"name": "Python", "weight": 1.1}, {"name": "Statistics", "weight": 1.2},
+        {"name": "Data Visualization", "weight": 1.3}, {"name": "Power BI", "weight": 1.0},
+        {"name": "Critical Thinking", "weight": 1.0}, {"name": "Communication", "weight": 0.7}
+      ]
+    },
+    {
+      "title": "Cybersecurity Analyst", "category": "Security",
+      "description": "Protect systems and investigate security incidents.",
+      "salary_min": 100000, "salary_max": 350000,
+      "required_skills": [
+        {"name": "Cybersecurity", "weight": 1.3}, {"name": "Networking", "weight": 1.2},
+        {"name": "Linux", "weight": 1.1}, {"name": "Penetration Testing", "weight": 1.3},
+        {"name": "API Security", "weight": 1.1}, {"name": "Python", "weight": 0.8},
+        {"name": "Problem Solving", "weight": 1.0}, {"name": "Teamwork", "weight": 0.7}
+      ]
+    },
+    {
+      "title": "AI/ML Engineer", "category": "Data",
+      "description": "Build machine-learning and AI systems.",
+      "salary_min": 150000, "salary_max": 500000,
+      "required_skills": [
+        {"name": "Python", "weight": 1.3}, {"name": "Statistics", "weight": 1.2},
+        {"name": "Machine Learning", "weight": 1.4}, {"name": "TensorFlow", "weight": 1.2},
+        {"name": "Pandas", "weight": 1.1}, {"name": "NumPy", "weight": 1.0},
+        {"name": "Critical Thinking", "weight": 1.0}, {"name": "Adaptability", "weight": 0.7}
+      ]
+    },
+    {
+      "title": "Network Administrator", "category": "Infrastructure",
+      "description": "Maintain and secure organizational networks.",
+      "salary_min": 80000, "salary_max": 220000,
+      "required_skills": [
+        {"name": "Networking", "weight": 1.3}, {"name": "Linux", "weight": 1.2},
+        {"name": "Cloud Computing", "weight": 1.1}, {"name": "AWS", "weight": 1.0},
+        {"name": "Azure", "weight": 1.0}, {"name": "Shell Scripting", "weight": 1.1},
+        {"name": "Teamwork", "weight": 0.8}, {"name": "Adaptability", "weight": 0.7}
+      ]
+    },
+    {
+      "title": "UI/UX Designer", "category": "Design",
+      "description": "Design usable and visually consistent interfaces.",
+      "salary_min": 70000, "salary_max": 240000,
+      "required_skills": [
+        {"name": "UI/UX", "weight": 1.4}, {"name": "Figma", "weight": 1.3},
+        {"name": "HTML", "weight": 0.9}, {"name": "CSS", "weight": 0.8},
+        {"name": "React", "weight": 0.7}, {"name": "Data Visualization", "weight": 0.8},
+        {"name": "Creativity", "weight": 1.2}, {"name": "Presentation Skills", "weight": 1.0}
+      ]
+    },
+    {
+      "title": "Database Administrator", "category": "Data",
+      "description": "Manage database availability, performance and security.",
+      "salary_min": 90000, "salary_max": 300000,
+      "required_skills": [
+        {"name": "SQL", "weight": 1.4}, {"name": "PostgreSQL", "weight": 1.2},
+        {"name": "MySQL", "weight": 1.1}, {"name": "Database Management", "weight": 1.3},
+        {"name": "Linux", "weight": 0.9}, {"name": "Cloud Computing", "weight": 0.8},
+        {"name": "Critical Thinking", "weight": 1.0}, {"name": "Teamwork", "weight": 0.7}
+      ]
+    },
+    {
+      "title": "QA Engineer", "category": "Technology",
+      "description": "Plan and execute software quality assurance.",
+      "salary_min": 70000, "salary_max": 230000,
+      "required_skills": [
+        {"name": "Testing", "weight": 1.4}, {"name": "JavaScript", "weight": 1.1},
+        {"name": "Python", "weight": 1.0}, {"name": "REST APIs", "weight": 1.2},
+        {"name": "Agile/Scrum", "weight": 1.0}, {"name": "Git", "weight": 0.9},
+        {"name": "Critical Thinking", "weight": 1.1}, {"name": "Communication", "weight": 0.8}
+      ]
+    },
+    {
+      "title": "DevOps Engineer", "category": "Infrastructure",
+      "description": "Automate software delivery and infrastructure operations.",
+      "salary_min": 120000, "salary_max": 400000,
+      "required_skills": [
+        {"name": "Linux", "weight": 1.3}, {"name": "Git", "weight": 1.2},
+        {"name": "Docker", "weight": 1.3}, {"name": "Kubernetes", "weight": 1.2},
+        {"name": "CI/CD", "weight": 1.4}, {"name": "Cloud Computing", "weight": 1.1},
+        {"name": "Bash", "weight": 1.0}, {"name": "Teamwork", "weight": 0.8},
+        {"name": "Adaptability", "weight": 0.7}
+      ]
+    },
+    {
+      "title": "Business Analyst", "category": "Business",
+      "description": "Connect business needs with technical solutions.",
+      "salary_min": 80000, "salary_max": 260000,
+      "required_skills": [
+        {"name": "Business Analysis", "weight": 1.4}, {"name": "Excel", "weight": 1.1},
+        {"name": "SQL", "weight": 1.1}, {"name": "Data Visualization", "weight": 1.1},
+        {"name": "Agile/Scrum", "weight": 1.0}, {"name": "Statistics", "weight": 0.8},
+        {"name": "Communication", "weight": 1.0}, {"name": "Presentation Skills", "weight": 0.8}
+      ]
+    },
+    {
+      "title": "Mobile App Developer", "category": "Technology",
+      "description": "Develop mobile applications for modern devices.",
+      "salary_min": 80000, "salary_max": 300000,
+      "required_skills": [
+        {"name": "Mobile Development", "weight": 1.4}, {"name": "Java", "weight": 1.1},
+        {"name": "Kotlin", "weight": 1.2}, {"name": "Android Development", "weight": 1.2},
+        {"name": "JavaScript", "weight": 1.0}, {"name": "REST APIs", "weight": 1.1},
+        {"name": "Problem Solving", "weight": 0.9}, {"name": "Teamwork", "weight": 0.7}
+      ]
+    },
+    {
+      "title": "Digital Marketer", "category": "Marketing",
+      "description": "Plan and measure digital marketing campaigns.",
+      "salary_min": 60000, "salary_max": 220000,
+      "required_skills": [
+        {"name": "Digital Marketing", "weight": 1.3}, {"name": "Analytics", "weight": 1.1},
+        {"name": "SEO", "weight": 1.2}, {"name": "Google Analytics", "weight": 1.2},
+        {"name": "Data Visualization", "weight": 0.9}, {"name": "Excel", "weight": 0.8},
+        {"name": "Creativity", "weight": 1.0}, {"name": "Communication", "weight": 0.9}
+      ]
+    }
+  ]
+}

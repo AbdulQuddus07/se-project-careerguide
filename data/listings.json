@@ -1,0 +1,177 @@
+{
+  "label": "Sample listings for demonstration only.",
+  "jobs": [
+    {
+      "employer": 0,
+      "title": "Sample Backend Developer",
+      "category": "Technology",
+      "location": "Karachi",
+      "job_type": "full-time",
+      "experience_level": "junior",
+      "salary_min": 100000,
+      "salary_max": 160000,
+      "description": "Sample listing. Build and maintain web services and APIs for a growing product team. You will write tests and review code with senior engineers.",
+      "requirements": "Python, SQL, Git, REST APIs"
+    },
+    {
+      "employer": 0,
+      "title": "Sample Frontend Developer",
+      "category": "Technology",
+      "location": "Lahore",
+      "job_type": "full-time",
+      "experience_level": "junior",
+      "salary_min": 90000,
+      "salary_max": 150000,
+      "description": "Sample listing. Create responsive user interfaces for customer-facing web applications, working closely with designers.",
+      "requirements": "HTML, CSS, JavaScript, React"
+    },
+    {
+      "employer": 0,
+      "title": "Sample QA Engineer",
+      "category": "Technology",
+      "location": "Karachi",
+      "job_type": "full-time",
+      "experience_level": "entry",
+      "salary_min": 70000,
+      "salary_max": 110000,
+      "description": "Sample listing. Test new features before release, write test cases and report defects clearly to developers.",
+      "requirements": "Testing, SQL, Agile/Scrum"
+    },
+    {
+      "employer": 0,
+      "title": "Sample DevOps Engineer",
+      "category": "Infrastructure",
+      "location": "Islamabad",
+      "job_type": "full-time",
+      "experience_level": "mid",
+      "salary_min": 180000,
+      "salary_max": 280000,
+      "description": "Sample listing. Automate builds and deployments and keep our cloud systems reliable and secure.",
+      "requirements": "Linux, Docker, CI/CD, AWS"
+    },
+    {
+      "employer": 0,
+      "title": "Sample Network Administrator",
+      "category": "Infrastructure",
+      "location": "Karachi",
+      "job_type": "full-time",
+      "experience_level": "junior",
+      "salary_min": 80000,
+      "salary_max": 130000,
+      "description": "Sample listing. Maintain office and data-centre networks, handle incidents and document changes.",
+      "requirements": "Networking, Linux, Troubleshooting"
+    },
+    {
+      "employer": 0,
+      "title": "Sample Security Analyst",
+      "category": "Security",
+      "location": "Islamabad",
+      "job_type": "full-time",
+      "experience_level": "mid",
+      "salary_min": 150000,
+      "salary_max": 240000,
+      "description": "Sample listing. Monitor systems for threats, run vulnerability scans and help the team respond to incidents.",
+      "requirements": "Cybersecurity, Networking, Linux"
+    },
+    {
+      "employer": 1,
+      "title": "Sample Data Analyst",
+      "category": "Data",
+      "location": "Lahore",
+      "job_type": "full-time",
+      "experience_level": "entry",
+      "salary_min": 80000,
+      "salary_max": 130000,
+      "description": "Sample listing. Turn business data into dashboards and reports that managers use to decide.",
+      "requirements": "SQL, Excel, Python, Statistics"
+    },
+    {
+      "employer": 1,
+      "title": "Sample Business Analyst",
+      "category": "Business",
+      "location": "Karachi",
+      "job_type": "full-time",
+      "experience_level": "junior",
+      "salary_min": 90000,
+      "salary_max": 150000,
+      "description": "Sample listing. Gather requirements from stakeholders and describe them clearly for the development team.",
+      "requirements": "Business Analysis, SQL, Excel"
+    },
+    {
+      "employer": 1,
+      "title": "Sample UI/UX Designer",
+      "category": "Design",
+      "location": "Remote",
+      "job_type": "contract",
+      "experience_level": "junior",
+      "salary_min": 80000,
+      "salary_max": 140000,
+      "description": "Sample listing. Design clear, accessible screens for web and mobile products and test them with real users.",
+      "requirements": "Figma, UI/UX, HTML, CSS"
+    },
+    {
+      "employer": 1,
+      "title": "Sample Digital Marketing Executive",
+      "category": "Marketing",
+      "location": "Lahore",
+      "job_type": "part-time",
+      "experience_level": "entry",
+      "salary_min": 45000,
+      "salary_max": 75000,
+      "description": "Sample listing. Plan and run social media and search campaigns and report on their results each month.",
+      "requirements": "SEO, Digital Marketing, Analytics"
+    }
+  ],
+  "internships": [
+    {
+      "employer": 0,
+      "title": "Sample Web Development Intern",
+      "category": "Technology",
+      "location": "Karachi",
+      "duration_months": 3,
+      "stipend": 30000,
+      "description": "Sample listing. Learn professional web development by building small features with a mentor.",
+      "requirements": "HTML, CSS, JavaScript"
+    },
+    {
+      "employer": 0,
+      "title": "Sample Cloud and DevOps Intern",
+      "category": "Infrastructure",
+      "location": "Remote",
+      "duration_months": 4,
+      "stipend": 35000,
+      "description": "Sample listing. Help the team automate deployments and learn cloud tools in a real environment.",
+      "requirements": "Linux, Git"
+    },
+    {
+      "employer": 1,
+      "title": "Sample Business Analysis Intern",
+      "category": "Business",
+      "location": "Karachi",
+      "duration_months": 3,
+      "stipend": 25000,
+      "description": "Sample listing. Support analysts with research, documentation and stakeholder meetings.",
+      "requirements": "Excel, Communication"
+    },
+    {
+      "employer": 1,
+      "title": "Sample Machine Learning Intern",
+      "category": "Data",
+      "location": "Islamabad",
+      "duration_months": 6,
+      "stipend": 40000,
+      "description": "Sample listing. Work on a small data project, from cleaning data to presenting your findings.",
+      "requirements": "Python, Pandas, Statistics"
+    },
+    {
+      "employer": 1,
+      "title": "Sample Design Intern",
+      "category": "Design",
+      "location": "Lahore",
+      "duration_months": 3,
+      "stipend": 25000,
+      "description": "Sample listing. Assist the design team with research, wireframes and visual assets.",
+      "requirements": "Figma, Creativity"
+    }
+  ]
+}

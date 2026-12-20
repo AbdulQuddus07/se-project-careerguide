@@ -1,0 +1,54 @@
+{% extends "layouts/student.html" %}
+
+{% block title %}Career matches | CareerGuide{% endblock %}
+
+{% block role_content %}
+  {% include "student/_rule_note.html" %}
+
+  {% if not student.skills %}
+    <div class="alert alert-warning mt-3" role="status">
+      You have not added any skills yet, so the percentages below are very low.
+      <a class="alert-link" href="{{ url_for('student.skills') }}">Add your skills</a> to get meaningful matches.
+    </div>
+  {% elif completion.percent < 60 %}
+    <div class="alert alert-info mt-3" role="status">
+      Your profile is {{ completion.percent }}% complete. Interests, degree and preferred field also count towards the score.
+      <a class="alert-link" href="{{ url_for('student.profile') }}">Complete your profile</a>.
+    </div>
+  {% endif %}
+
+  <div class="panel-card mt-3">
+    <h2 class="h6">Scoring weights in use</h2>
+    <div class="d-flex flex-wrap gap-2">
+      {% for name, label in labels.items() %}
+        <span class="chip">{{ label }}: {{ (weights[name] * 100)|round(0)|int }}%</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    {% for result in results %}
+      <div class="col-12 col-xl-6">
+        <article class="panel-card career-card h-100">
+          <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+              <p class="eyebrow mb-1">#{{ loop.index }} · {{ result.career.category }}</p>
+              <h2 class="h5 mb-0"><a href="{{ url_for('student.career_detail', career_id=result.career.id) }}">{{ result.career.title }}</a></h2>
+            </div>
+            <strong class="match-percent">{{ result.percent|round(0)|int }}%</strong>
+          </div>
+          <div class="progress my-3" role="progressbar" aria-label="Match for {{ result.career.title }}" aria-valuenow="{{ result.percent|round(0)|int }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: {{ result.percent }}%"></div>
+          </div>
+          <p class="small mb-2">
+            <span class="skill-chip ok">{{ result.meets|length }} skills met</span>
+            <span class="skill-chip improve">{{ result.improve|length }} to improve</span>
+            <span class="skill-chip missing">{{ result.missing|length }} missing</span>
+          </p>
+          <p class="small text-muted mb-3">{{ result.explanation }}</p>
+          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('student.career_detail', career_id=result.career.id) }}">See skills and courses</a>
+        </article>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

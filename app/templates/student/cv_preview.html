@@ -1,0 +1,43 @@
+{% extends "layouts/student.html" %}
+
+{% block title %}CV preview | CareerGuide{% endblock %}
+
+{% macro entries(items) %}
+  {% for item in items %}
+    <div class="cv-entry">
+      <strong>{{ item.title }}</strong>
+      {% set meta = [item.place, item.years]|select|join("  |  ") %}
+      {% if meta %}<div class="cv-meta">{{ meta }}</div>{% endif %}
+      {% if item.link %}<div class="cv-meta"><a href="{{ item.link }}" target="_blank" rel="noopener noreferrer">{{ item.link }}</a></div>{% endif %}
+      {% if item.description %}<div class="preline">{{ item.description }}</div>{% endif %}
+    </div>
+  {% endfor %}
+{% endmacro %}
+
+{% block role_content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="h4 mb-0">CV preview</h2>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary" href="{{ url_for('cv.builder') }}">Back to editing</a>
+      <a class="btn btn-primary" href="{{ url_for('cv.download') }}">Download PDF</a>
+    </div>
+  </div>
+  <p class="small text-muted">This is how your CV content will appear. The downloaded PDF uses the same information in a plain A4 layout.</p>
+
+  <article class="cv-paper" aria-label="CV preview">
+    <h1 class="cv-name">{{ data.name }}</h1>
+    <div class="cv-meta">{{ [data.email, data.phone]|select|join(" | ") }}</div>
+
+    {% if data.summary %}<h2 class="cv-heading">Career objective</h2><p class="preline mb-0">{{ data.summary }}</p>{% endif %}
+    {% if data.education %}<h2 class="cv-heading">Education</h2>{{ entries(data.education) }}{% endif %}
+    {% if data.technical_skills or data.soft_skills %}
+      <h2 class="cv-heading">Skills</h2>
+      {% if data.technical_skills %}<p class="mb-1"><strong>Technical:</strong> {{ data.technical_skills|join(", ") }}</p>{% endif %}
+      {% if data.soft_skills %}<p class="mb-0"><strong>Soft skills:</strong> {{ data.soft_skills|join(", ") }}</p>{% endif %}
+    {% endif %}
+    {% if data.experience %}<h2 class="cv-heading">Work experience</h2>{{ entries(data.experience) }}{% endif %}
+    {% if data.projects %}<h2 class="cv-heading">Projects</h2>{{ entries(data.projects) }}{% endif %}
+    {% if data.certifications %}<h2 class="cv-heading">Certifications</h2>{{ entries(data.certifications) }}{% endif %}
+    {% if not data.has_content %}<p class="text-muted mb-0">Your CV has no content yet. Go back and add your details.</p>{% endif %}
+  </article>
+{% endblock %}

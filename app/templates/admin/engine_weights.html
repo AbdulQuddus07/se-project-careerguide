@@ -1,0 +1,36 @@
+{% extends "layouts/admin.html" %}
+{% from "components/forms.html" import form_field %}
+
+{% block title %}Engine weights | CareerGuide{% endblock %}
+
+{% block role_content %}
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="panel-card">
+        <p class="eyebrow">Recommendation engine</p>
+        <h1 class="h4">Scoring weights</h1>
+        <p class="text-muted">These weights decide how much each factor counts in a student's career match. They must add up to 1.00.
+          Changes apply to the next calculation and are recorded in the audit log.</p>
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+          {% for name in names %}
+            {{ form_field(form[name], "Default " ~ defaults[name]) }}
+          {% endfor %}
+          <button class="btn btn-primary" type="submit">Save weights</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="panel-card">
+        <h2 class="h6">What each factor measures</h2>
+        <ul class="small mb-0">
+          <li><strong>Technical skills:</strong> required technical skills the student has, scaled by level.</li>
+          <li><strong>Interests:</strong> the student's interests found in the career's keywords.</li>
+          <li><strong>Degree relevance:</strong> how related the degree is to the career's field.</li>
+          <li><strong>Soft skills:</strong> required soft skills the student has, scaled by level.</li>
+          <li><strong>Preferred field:</strong> whether the career is in the student's chosen field.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endblock %}

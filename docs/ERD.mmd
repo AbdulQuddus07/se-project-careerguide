@@ -1,0 +1,283 @@
+erDiagram
+    USERS ||--o| STUDENT_PROFILES : has
+    USERS ||--o| EMPLOYER_PROFILES : has
+    USERS ||--o{ NOTIFICATIONS : receives
+    USERS ||--o{ PASSWORD_RESET_TOKENS : owns
+    USERS o|--o{ AUDIT_LOG : records
+    STUDENT_PROFILES ||--o{ EDUCATION : lists
+    STUDENT_PROFILES ||--o{ STUDENT_SKILLS : has
+    SKILLS ||--o{ STUDENT_SKILLS : describes
+    CAREER_CATEGORIES o|--o{ CAREER_PATHS : groups
+    CAREER_PATHS ||--o{ CAREER_PATH_SKILLS : requires
+    SKILLS ||--o{ CAREER_PATH_SKILLS : describes
+    STUDENT_PROFILES ||--o{ CAREER_RECOMMENDATIONS : receives
+    CAREER_PATHS ||--o{ CAREER_RECOMMENDATIONS : recommends
+    EMPLOYER_PROFILES ||--o{ JOBS : posts
+    EMPLOYER_PROFILES ||--o{ INTERNSHIPS : posts
+    STUDENT_PROFILES ||--o{ APPLICATIONS : submits
+    JOBS o|--o{ APPLICATIONS : receives
+    INTERNSHIPS o|--o{ APPLICATIONS : receives
+    RESUMES o|--o{ APPLICATIONS : attached_to
+    STUDENT_PROFILES ||--o{ RESUMES : creates
+    RESUMES ||--o{ RESUME_EDUCATION : contains
+    RESUMES ||--o{ RESUME_EXPERIENCE : contains
+    RESUMES ||--o{ RESUME_PROJECTS : contains
+    RESUMES ||--o{ RESUME_CERTIFICATIONS : contains
+    CAREER_CATEGORIES o|--o{ INTERVIEW_QUESTIONS : groups
+    STUDENT_PROFILES ||--o{ QUIZ_RESULTS : completes
+    CAREER_CATEGORIES o|--o{ QUIZ_RESULTS : categorizes
+    STUDENT_PROFILES ||--o{ COURSE_ENROLLMENTS : enrolls
+    COURSES ||--o{ COURSE_ENROLLMENTS : includes
+
+    USERS {
+        int id PK
+        string name
+        string email UK
+        string password_hash
+        string role
+        boolean is_active
+        boolean is_verified
+        datetime created_at
+        datetime updated_at
+    }
+    STUDENT_PROFILES {
+        int id PK
+        int user_id FK,UK
+        string phone
+        string university
+        string degree
+        string interests
+        string preferred_field
+        string experience
+        string soft_skills
+        string photo_path
+        boolean is_active
+        datetime created_at
+        datetime updated_at
+    }
+    EMPLOYER_PROFILES {
+        int id PK
+        int user_id FK,UK
+        string company_name
+        string industry
+        string description
+        string website
+        string city
+        boolean is_active
+        datetime created_at
+        datetime updated_at
+    }
+    EDUCATION {
+        int id PK
+        int student_profile_id FK
+        string institution
+        string degree
+        string field_of_study
+        int start_year
+        int end_year
+        datetime created_at
+    }
+    SKILLS {
+        int id PK
+        string name UK
+        string category
+        boolean is_sample_data
+        boolean is_active
+    }
+    STUDENT_SKILLS {
+        int id PK
+        int student_profile_id FK
+        int skill_id FK
+        int proficiency
+    }
+    CAREER_CATEGORIES {
+        int id PK
+        string name UK
+        string description
+        boolean is_active
+    }
+    CAREER_PATHS {
+        int id PK
+        int category_id FK
+        string title UK
+        string description
+        int sample_salary_min
+        int sample_salary_max
+        boolean is_sample_data
+        boolean is_active
+    }
+    CAREER_PATH_SKILLS {
+        int id PK
+        int career_path_id FK
+        int skill_id FK
+        float weight
+        int required_level
+    }
+    CAREER_RECOMMENDATIONS {
+        int id PK
+        int student_profile_id FK
+        int career_path_id FK
+        float match_percentage
+        string explanation
+        string matched_skills
+        string missing_skills
+        datetime created_at
+    }
+    JOBS {
+        int id PK
+        int employer_profile_id FK
+        string title
+        string category
+        string location
+        string description
+        string requirements
+        string job_type
+        string experience_level
+        int salary_min
+        int salary_max
+        string source
+        string apply_url
+        boolean is_active
+        datetime created_at
+        datetime updated_at
+    }
+    INTERNSHIPS {
+        int id PK
+        int employer_profile_id FK
+        string title
+        string category
+        string location
+        string description
+        string requirements
+        int duration_months
+        int stipend
+        boolean is_active
+        datetime created_at
+        datetime updated_at
+    }
+    APPLICATIONS {
+        int id PK
+        int student_profile_id FK
+        int job_id FK
+        int internship_id FK
+        int resume_id FK
+        string cv_filename
+        string cv_original_name
+        string cover_note
+        string status
+        datetime created_at
+        datetime updated_at
+    }
+    RESUMES {
+        int id PK
+        int student_profile_id FK
+        string title
+        string summary
+        string pdf_path
+        boolean is_active
+        datetime created_at
+        datetime updated_at
+    }
+    RESUME_EDUCATION {
+        int id PK
+        int resume_id FK
+        string institution
+        string degree
+        int start_year
+        int end_year
+    }
+    RESUME_EXPERIENCE {
+        int id PK
+        int resume_id FK
+        string organization
+        string position
+        string description
+        string start_date
+        string end_date
+    }
+    RESUME_PROJECTS {
+        int id PK
+        int resume_id FK
+        string name
+        string description
+        string link
+    }
+    RESUME_CERTIFICATIONS {
+        int id PK
+        int resume_id FK
+        string name
+        string issuer
+        int year
+    }
+    INTERVIEW_QUESTIONS {
+        int id PK
+        int career_category_id FK
+        string question
+        string answer
+        string difficulty
+        boolean is_active
+    }
+    QUIZ_RESULTS {
+        int id PK
+        int student_profile_id FK
+        int career_category_id FK
+        float score
+        int total_questions
+        datetime created_at
+    }
+    COURSES {
+        int id PK
+        string title
+        string provider
+        string url
+        string description
+        string category
+        boolean is_active
+        datetime created_at
+    }
+    COURSE_ENROLLMENTS {
+        int id PK
+        int student_profile_id FK
+        int course_id FK
+        int progress
+        boolean is_completed
+        datetime completed_at
+        datetime updated_at
+    }
+    NOTIFICATIONS {
+        int id PK
+        int user_id FK
+        string title
+        string message
+        string link
+        boolean is_read
+        datetime created_at
+    }
+    PASSWORD_RESET_TOKENS {
+        int id PK
+        int user_id FK
+        string token_hash UK
+        datetime expires_at
+        datetime used_at
+        datetime created_at
+    }
+    API_CACHE {
+        int id PK
+        string cache_key UK
+        string payload
+        datetime expires_at
+        datetime created_at
+    }
+    ENGINE_WEIGHTS {
+        int id PK
+        string name UK
+        float weight
+        datetime updated_at
+    }
+    AUDIT_LOG {
+        int id PK
+        int user_id FK
+        string action
+        string details
+        datetime created_at
+    }

@@ -1,0 +1,15 @@
+{% extends "auth/_auth_card.html" %}
+{% from "components/forms.html" import form_field %}
+
+{% block title %}Choose a new password | CareerGuide{% endblock %}
+
+{% block auth_content %}
+  <p class="eyebrow">Password help</p>
+  <h1 class="h3">Choose a new password</h1>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ form_field(form.password, "At least 8 characters, with letters and numbers.") }}
+    {{ form_field(form.confirm) }}
+    <button class="btn btn-primary w-100" type="submit">Set new password</button>
+  </form>
+{% endblock %}

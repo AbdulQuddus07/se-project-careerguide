@@ -1,0 +1,63 @@
+{% extends "layouts/student.html" %}
+{% from "components/forms.html" import form_field %}
+{% from "components/badges.html" import status_badge %}
+
+{% block title %}{{ listing.title }} | CareerGuide{% endblock %}
+
+{% block role_content %}
+  <p><a href="{{ url_for('student.browse', kind=kind) }}">&larr; Back to {{ kind }}</a></p>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="panel-card">
+        <p class="eyebrow mb-1">{{ listing.employer_profile.company_name }}</p>
+        <h1 class="h3">{{ listing.title }}</h1>
+        <p>
+          {% if listing.category %}<span class="chip">{{ listing.category }}</span>{% endif %}
+          {% if listing.location %}<span class="chip">{{ listing.location }}</span>{% endif %}
+          {% if kind == 'jobs' %}
+            <span class="chip">{{ listing.job_type|replace('-', ' ')|title }}</span>
+            {% if listing.experience_level %}<span class="chip">{{ listing.experience_level|capitalize }} level</span>{% endif %}
+          {% elif listing.duration_months %}
+            <span class="chip">{{ listing.duration_months }} month{{ 's' if listing.duration_months != 1 }}</span>
+          {% endif %}
+        </p>
+        <p class="fw-semibold">{% if kind == 'jobs' %}{{ salary_range(listing.salary_min, listing.salary_max) }}{% else %}{{ stipend_text(listing.stipend) }}{% endif %}</p>
+        <h2 class="h6">About the role</h2>
+        <p class="preline">{{ listing.description }}</p>
+        {% if listing.requirements %}
+          <h2 class="h6">Requirements</h2>
+          <p class="preline mb-0">{{ listing.requirements }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="panel-card">
+        {% if application %}
+          <h2 class="h5">You have applied</h2>
+          <p class="mb-1">Status: {{ status_badge(application.status) }}</p>
+          <p class="small text-muted">Sent {{ application.created_at.strftime('%d %b %Y') }}</p>
+          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('student.applications') }}">Track my applications</a>
+        {% else %}
+          <h2 class="h5">Apply</h2>
+          <form method="post" action="{{ url_for('student.apply', kind=kind, listing_id=listing.id) }}" enctype="multipart/form-data" novalidate>
+            {{ form.hidden_tag() }}
+            {% if has_built_cv %}
+              <div class="form-check mb-2">
+                {{ form.use_built_cv(class_="form-check-input") }}
+                {{ form.use_built_cv.label(class_="form-check-label") }}
+              </div>
+              <p class="small text-muted">Or upload a file instead:</p>
+            {% else %}
+              <p class="small text-muted">No CV yet? <a href="{{ url_for('cv.builder') }}">Build one</a> and attach it with one click.</p>
+            {% endif %}
+            {{ form_field(form.cv) }}
+            {{ form_field(form.cover_note) }}
+            <button class="btn btn-primary w-100" type="submit">Send application</button>
+          </form>
+          <p class="small text-muted mt-2 mb-0">Your CV is shared only with this employer.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

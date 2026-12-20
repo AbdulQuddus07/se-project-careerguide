@@ -1,0 +1,82 @@
+{% extends "layouts/admin.html" %}
+{% block title %}Manage Courses · Admin · CareerGuide{% endblock %}
+
+{% block role_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-1">Course Catalog Management</h1>
+    <p class="text-muted mb-0">Add new external courses or enable/disable existing ones.</p>
+  </div>
+  <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white"><h2 class="h5 mb-0">Add Course</h2></div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('admin.courses') }}" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-md-4">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Provider</label>
+        <input type="text" name="provider" class="form-control" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Category</label>
+        <input type="text" name="category" class="form-control" placeholder="Software Engineering">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">URL</label>
+        <input type="url" name="url" class="form-control" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Description</label>
+        <input type="text" name="description" class="form-control">
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Add Course</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Title</th>
+          <th>Provider</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in courses %}
+        <tr>
+          <td>{{ c.title }}</td>
+          <td>{{ c.provider }}</td>
+          <td>{{ c.category or '-' }}</td>
+          <td>
+            <span class="badge {% if c.is_active %}bg-success{% else %}bg-secondary{% endif %}">
+              {% if c.is_active %}Active{% else %}Disabled{% endif %}
+            </span>
+          </td>
+          <td class="text-end">
+            <form method="post" action="{{ url_for('admin.toggle_course', course_id=c.id) }}" class="d-inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-outline-secondary btn-sm">
+                {% if c.is_active %}Disable{% else %}Enable{% endif %}
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

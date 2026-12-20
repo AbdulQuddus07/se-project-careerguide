@@ -1,0 +1,16 @@
+{# Progress bar + missing items. Expects `completion` (percent, done, missing). #}
+<div class="completion-card">
+  <div class="d-flex justify-content-between align-items-baseline">
+    <h3 class="h6 mb-0">Profile completion</h3>
+    <strong>{{ completion.percent }}%</strong>
+  </div>
+  <div class="progress my-2" role="progressbar" aria-label="Profile completion" aria-valuenow="{{ completion.percent }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: {{ completion.percent }}%"></div>
+  </div>
+  {% if completion.missing %}
+    <p class="small text-muted mb-1">Still to add:</p>
+    <ul class="small mb-0 ps-3">{% for item in completion.missing %}<li>{{ item }}</li>{% endfor %}</ul>
+  {% else %}
+    <p class="small text-success mb-0">Your profile is complete.</p>
+  {% endif %}
+</div>

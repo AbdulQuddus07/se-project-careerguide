@@ -1,0 +1,95 @@
+{% extends "layouts/student.html" %}
+{% from "components/pagination.html" import pagination with context %}
+
+{% block title %}{{ "Jobs" if kind == "jobs" else "Internships" }} | CareerGuide{% endblock %}
+
+{% block role_content %}
+  <ul class="nav nav-pills mb-3" aria-label="Listing type">
+    <li class="nav-item"><a class="nav-link {{ 'active' if kind == 'jobs' }}" href="{{ url_for('student.browse', kind='jobs') }}">Jobs</a></li>
+    <li class="nav-item"><a class="nav-link {{ 'active' if kind == 'internships' }}" href="{{ url_for('student.browse', kind='internships') }}">Internships</a></li>
+  </ul>
+
+  <form class="panel-card mb-3" method="get" action="{{ url_for('student.browse', kind=kind) }}" role="search">
+    <div class="row g-2 align-items-end">
+      <div class="col-lg-3">
+        <label class="form-label" for="q">Title or company</label>
+        <input class="form-control" id="q" name="q" value="{{ filters.q }}" maxlength="100" placeholder="e.g. developer">
+      </div>
+      <div class="col-6 col-lg-2">
+        <label class="form-label" for="category">Category</label>
+        <select class="form-select" id="category" name="category">
+          <option value="">All</option>
+          {% for c in options.categories %}<option value="{{ c }}" {{ 'selected' if c == filters.category }}>{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-lg-2">
+        <label class="form-label" for="location">Location</label>
+        <select class="form-select" id="location" name="location">
+          <option value="">All</option>
+          {% for l in options.locations %}<option value="{{ l }}" {{ 'selected' if l == filters.location }}>{{ l }}</option>{% endfor %}
+        </select>
+      </div>
+      {% if kind == 'jobs' %}
+        <div class="col-6 col-lg-2">
+          <label class="form-label" for="experience">Experience</label>
+          <select class="form-select" id="experience" name="experience">
+            <option value="">Any</option>
+            {% for e in ['entry', 'junior', 'mid', 'senior'] %}<option value="{{ e }}" {{ 'selected' if e == filters.experience }}>{{ e|capitalize }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-6 col-lg-2">
+          <label class="form-label" for="type">Job type</label>
+          <select class="form-select" id="type" name="type">
+            <option value="">Any</option>
+            {% for t in ['full-time', 'part-time', 'contract'] %}<option value="{{ t }}" {{ 'selected' if t == filters.job_type }}>{{ t|replace('-', ' ')|title }}</option>{% endfor %}
+          </select>
+        </div>
+      {% endif %}
+      <div class="col-12 col-lg-auto d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Search</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('student.browse', kind=kind) }}">Clear</a>
+      </div>
+    </div>
+  </form>
+
+  <p class="text-muted small" aria-live="polite">{{ results.total }} {{ kind if results.total != 1 else kind[:-1] }} found. Listings are sample data unless posted by a verified employer.</p>
+
+  {% if results.items %}
+    <div class="row g-3">
+      {% for item in results.items %}
+        <div class="col-md-6 col-xl-4">{% include "student/_listing_card.html" %}</div>
+      {% endfor %}
+    </div>
+    {{ pagination(results.page, results.pages, "student.browse", dict(query_args, kind=kind)) }}
+  {% else %}
+    <div class="empty-state-panel">
+      <h2 class="h5">No {{ kind }} match your search</h2>
+      <p class="text-muted mb-0">Try fewer filters or a different word.</p>
+    </div>
+  {% endif %}
+
+  {% if live_jobs %}
+    <hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h2 class="h5 mb-0">Live External Jobs (via Adzuna)</h2>
+        <p class="text-muted small mb-0">Real-time external opportunities matching "{{ filters.q }}".</p>
+      </div>
+      <span class="badge bg-info text-dark">Live API</span>
+    </div>
+    <div class="row g-3">
+      {% for job in live_jobs %}
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <h3 class="h6 card-title mb-1">{{ job.title }}</h3>
+            <p class="small text-muted mb-2">{{ job.company }} · {{ job.location }}</p>
+            <p class="small flex-grow-1 mb-3">{{ job.description }}...</p>
+            <a href="{{ job.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm align-self-start">View &amp; Apply ↗</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

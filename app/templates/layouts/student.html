@@ -1,0 +1,199 @@
+{% extends "layouts/role_base.html" %}
+{% set workspace_role = "student" %}
+
+{% block title %}Student workspace | CareerGuide{% endblock %}
+
+{% block role_navigation %}
+  <li><a class="sidebar-link {{ 'active' if request.endpoint == 'student.profile' }}" href="{{ url_for('student.profile') }}">My profile</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint == 'student.skills' }}" href="{{ url_for('student.skills') }}">Skills</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint in ('student.careers', 'student.career_detail') }}" href="{{ url_for('student.careers') }}">Career matches</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint in ('student.browse', 'student.listing_detail') and request.view_args.kind == 'jobs' }}" href="{{ url_for('student.browse', kind='jobs') }}">Jobs</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint in ('student.browse', 'student.listing_detail') and request.view_args.kind == 'internships' }}" href="{{ url_for('student.browse', kind='internships') }}">Internships</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint == 'student.applications' }}" href="{{ url_for('student.applications') }}">My applications</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint and request.endpoint.startswith('cv.') }}" href="{{ url_for('cv.builder') }}">CV builder</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint in ('student.interview', 'student.interview_quiz') }}" href="{{ url_for('student.interview') }}">Interview prep</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint == 'student.courses' }}" href="{{ url_for('student.courses') }}">Courses</a></li>
+{% endblock %}
+
+{% block role_content %}
+  <div class="empty-state-panel">
+    <span class="eyebrow">Student area</span>
+    <h2 class="h4 mt-2">Your career workspace starts here</h2>
+    <p class="text-muted mb-0">Profile, recommendation and application tools will be added in their roadmap phases.</p>
+  </div>
+{% endblock %}
+
+{% block body %}
+  {{ super() }}
+  <style>
+    #cg-ai-toggle {
+      width: 58px; height: 58px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #cg-ai-toggle:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35) !important; }
+    #cg-ai-panel {
+      width: min(390px, calc(100vw - 1.5rem));
+      height: min(540px, calc(100vh - 6rem));
+      position: absolute; bottom: 72px; right: 0;
+      border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08);
+      display: flex; flex-direction: column;
+    }
+    #cg-ai-header {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff; padding: 12px 16px;
+    }
+    #cg-ai-messages {
+      flex: 1; overflow-y: auto; padding: 14px; background: #f8fafc;
+      display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem;
+    }
+    .cg-bubble-user {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff; padding: 9px 13px; border-radius: 14px 14px 4px 14px;
+      align-self: flex-end; max-width: 85%; line-height: 1.45;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+    }
+    .cg-bubble-ai {
+      background: #fff; color: #1e293b; padding: 10px 13px;
+      border-radius: 14px 14px 14px 4px; border: 1px solid #e2e8f0;
+      align-self: flex-start; max-width: 88%; line-height: 1.5;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .cg-typing span {
+      display: inline-block; width: 6px; height: 6px; margin: 0 2px;
+      background: #94a3b8; border-radius: 50%; animation: cgBounce 1.2s infinite ease-in-out;
+    }
+    .cg-typing span:nth-child(2) { animation-delay: 0.2s; }
+    .cg-typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes cgBounce { 0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; } 40% { transform: scale(1.1); opacity: 1; } }
+  </style>
+
+  <div id="cg-ai-widget" class="position-fixed bottom-0 end-0 m-3" style="z-index: 1080;">
+    <button id="cg-ai-toggle" type="button" class="btn btn-primary rounded-circle shadow-lg d-flex align-items-center justify-content-center" aria-label="Open AI Study Assistant" title="Ask CareerGuide AI">
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+    </button>
+
+    <div id="cg-ai-panel" class="card shadow-lg d-none">
+      <div id="cg-ai-header" class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+          <div class="rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center fw-bold" style="width:34px;height:34px;font-size:0.85rem;">AI</div>
+          <div>
+            <div class="fw-semibold" style="font-size:0.92rem;">CareerGuide Assistant</div>
+            <div class="d-flex align-items-center gap-1 opacity-75" style="font-size:0.72rem;">
+              <span class="rounded-circle bg-success d-inline-block" style="width:7px;height:7px;"></span> Online · Degree &amp; Study Help
+            </div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button id="cg-ai-clear" type="button" class="btn btn-outline-light btn-sm py-0 px-2" style="font-size:0.72rem;border-radius:8px;" title="New conversation">Clear</button>
+          <button id="cg-ai-close" type="button" class="btn-close btn-close-white btn-sm" aria-label="Close chat"></button>
+        </div>
+      </div>
+
+      <div id="cg-ai-messages">
+        <div class="cg-bubble-ai">
+          Hi! I'm your <strong>CareerGuide AI Assistant</strong>. Ask me anything about your degree subjects, study resources, courses, or career prep.
+        </div>
+        <div class="d-flex flex-wrap gap-1">
+          <button type="button" class="btn btn-outline-primary btn-sm rounded-pill py-1 px-2 cg-ai-chip" style="font-size:0.76rem;" data-q="Suggest courses for my degree">📚 Courses for my degree</button>
+          <button type="button" class="btn btn-outline-primary btn-sm rounded-pill py-1 px-2 cg-ai-chip" style="font-size:0.76rem;" data-q="How should I prepare for technical interviews?">💡 Interview tips</button>
+        </div>
+      </div>
+
+      <form id="cg-ai-form" class="card-footer bg-white border-top p-2 d-flex gap-2 align-items-center">
+        <input id="cg-ai-input" type="text" class="form-control form-control-sm border-0 bg-light rounded-pill px-3 py-2" placeholder="Ask an academic or course question..." maxlength="1000" required>
+        <button id="cg-ai-send" type="submit" class="btn btn-primary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width:36px;height:36px;" aria-label="Send">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById("cg-ai-toggle");
+      const closeBtn = document.getElementById("cg-ai-close");
+      const clearBtn = document.getElementById("cg-ai-clear");
+      const panel = document.getElementById("cg-ai-panel");
+      const form = document.getElementById("cg-ai-form");
+      const input = document.getElementById("cg-ai-input");
+      const messages = document.getElementById("cg-ai-messages");
+      const csrfToken = "{{ csrf_token() }}";
+      let chatHistory = [];
+
+      if (!toggleBtn || !panel) return;
+
+      toggleBtn.addEventListener("click", () => {
+        panel.classList.toggle("d-none");
+        if (!panel.classList.contains("d-none")) input.focus();
+      });
+      closeBtn.addEventListener("click", () => panel.classList.add("d-none"));
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          chatHistory = [];
+          messages.innerHTML = '<div class="cg-bubble-ai">Started a new conversation. How can I help with your degree or courses?</div>';
+        });
+      }
+
+      function formatSafeMarkdown(text) {
+        const esc = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return esc
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/`([^`]+)`/g, "<code class='bg-light px-1 rounded'>$1</code>")
+          .replace(/\n/g, "<br>");
+      }
+
+      function appendBubble(text, isUser) {
+        const div = document.createElement("div");
+        div.className = isUser ? "cg-bubble-user" : "cg-bubble-ai";
+        if (isUser) { div.textContent = text; } else { div.innerHTML = formatSafeMarkdown(text); }
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+        return div;
+      }
+
+      async function sendQuestion(q) {
+        appendBubble(q, true);
+        const typing = document.createElement("div");
+        typing.className = "cg-bubble-ai cg-typing";
+        typing.innerHTML = "<span></span><span></span><span></span>";
+        messages.appendChild(typing);
+        messages.scrollTop = messages.scrollHeight;
+
+        try {
+          const resp = await fetch("{{ url_for('chat.ask') }}", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
+            body: JSON.stringify({ message: q, history: chatHistory })
+          });
+          const data = await resp.json();
+          const reply = resp.ok ? (data.reply || "No response.") : (data.error || "Error getting response.");
+          typing.className = "cg-bubble-ai";
+          typing.innerHTML = formatSafeMarkdown(reply);
+          if (resp.ok && data.reply) {
+            chatHistory.push({ role: "user", content: q });
+            chatHistory.push({ role: "assistant", content: reply });
+            if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
+          }
+        } catch (err) {
+          typing.className = "cg-bubble-ai";
+          typing.textContent = "Unable to reach the assistant right now. Please try again.";
+        }
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = "";
+        sendQuestion(q);
+      });
+
+      document.querySelectorAll(".cg-ai-chip").forEach((btn) => {
+        btn.addEventListener("click", () => sendQuestion(btn.dataset.q));
+      });
+    })();
+  </script>
+{% endblock %}

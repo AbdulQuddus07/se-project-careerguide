@@ -1,0 +1,99 @@
+{% extends "layouts/employer.html" %}
+{% from "components/badges.html" import status_badge %}
+
+{% block title %}Review application | CareerGuide{% endblock %}
+
+{% block role_content %}
+  {% set listing = application.listing %}
+  {% set student = summary.profile %}
+  <p><a href="{{ url_for('employer.applications') }}">&larr; All applicants</a></p>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="panel-card">
+        <div class="d-flex gap-3 align-items-center">
+          {% if student.photo_path %}
+            <img class="avatar" style="width:72px;height:72px" src="{{ url_for('employer.applicant_photo', application_id=application.id) }}" alt="Photo of {{ summary.user.name }}">
+          {% else %}
+            <div class="avatar avatar-initials" style="width:72px;height:72px;font-size:1.8rem" aria-hidden="true">{{ summary.user.name[:1]|upper }}</div>
+          {% endif %}
+          <div>
+            <h1 class="h4 mb-0">{{ summary.user.name }}</h1>
+            <p class="mb-0 text-muted">{{ student.degree or "Degree not stated" }}{% if student.university %}, {{ student.university }}{% endif %}</p>
+          </div>
+        </div>
+        <hr>
+        <dl class="row mb-0">
+          <dt class="col-sm-3">Email</dt><dd class="col-sm-9"><a href="mailto:{{ summary.user.email }}">{{ summary.user.email }}</a></dd>
+          <dt class="col-sm-3">Phone</dt><dd class="col-sm-9">{{ student.phone or "Not provided" }}</dd>
+          <dt class="col-sm-3">Preferred field</dt><dd class="col-sm-9">{{ student.preferred_field or "Not stated" }}</dd>
+          <dt class="col-sm-3">Interests</dt>
+          <dd class="col-sm-9">{% for item in summary.interests %}<span class="chip">{{ item }}</span>{% else %}Not stated{% endfor %}</dd>
+          <dt class="col-sm-3">Experience</dt><dd class="col-sm-9 preline">{{ student.experience or "Not stated" }}</dd>
+        </dl>
+        <p class="small text-muted mt-2 mb-0">Contact details are shared with you because this student applied to your listing.</p>
+      </div>
+
+      <div class="panel-card mt-3">
+        <h2 class="h5">Skills</h2>
+        {% for title, key in (("Technical", "technical"), ("Soft skills", "soft")) %}
+          <h3 class="h6">{{ title }}</h3>
+          <p>
+            {% for student_skill, skill in summary.skills[key] %}
+              <span class="skill-chip ok">{{ skill.name }} · {{ levels[student_skill.proficiency] }}</span>
+            {% else %}<span class="text-muted small">None listed.</span>{% endfor %}
+          </p>
+        {% endfor %}
+      </div>
+
+      <div class="panel-card mt-3">
+        <h2 class="h5">Education</h2>
+        {% if summary.education %}
+          <ul class="list-unstyled mb-0">
+            {% for entry in summary.education %}
+              <li class="mb-2"><strong>{{ entry.degree }}</strong>{% if entry.field_of_study %}, {{ entry.field_of_study }}{% endif %}<br>
+                <span class="small text-muted">{{ entry.institution }}{% if entry.start_year or entry.end_year %} · {{ entry.start_year or "?" }} to {{ entry.end_year or "present" }}{% endif %}</span></li>
+            {% endfor %}
+          </ul>
+        {% else %}<p class="text-muted mb-0">No education entries.</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="panel-card">
+        <h2 class="h5">Application</h2>
+        <p class="mb-1"><strong>{{ listing.title }}</strong> <span class="text-muted">({{ "job" if application.kind == "jobs" else "internship" }})</span></p>
+        <p class="small text-muted">Applied {{ application.created_at.strftime('%d %b %Y') }}</p>
+        <p>Status: {{ status_badge(application.status) }}</p>
+
+        {% if application.cv_filename %}
+          <a class="btn btn-outline-primary w-100 mb-3" href="{{ url_for('applications.cv', application_id=application.id) }}">Download CV ({{ application.cv_original_name }})</a>
+        {% endif %}
+
+        <h3 class="h6">Cover note</h3>
+        <p class="preline">{{ application.cover_note or "No cover note." }}</p>
+        <hr>
+
+        <h3 class="h6">Update status</h3>
+        {% if next_statuses %}
+          {% if not current_user.is_verified %}
+            <p class="small text-warning-emphasis">Your account must be verified before you can change statuses.</p>
+          {% else %}
+            <div class="d-grid gap-2">
+              {% for next in next_statuses %}
+                <form method="post" action="{{ url_for('employer.application_status', application_id=application.id) }}"
+                      {% if next in ('accepted', 'rejected') %}data-confirm="{{ action_labels[next] }} this applicant? The student will be notified and this cannot be undone."{% endif %}>
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="status" value="{{ next }}">
+                  <button class="btn {{ 'btn-outline-danger' if next == 'rejected' else 'btn-primary' }} w-100" type="submit">{{ action_labels[next] }}</button>
+                </form>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% else %}
+          <p class="small text-muted mb-0">This application is {{ application.status }} and can no longer be changed.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

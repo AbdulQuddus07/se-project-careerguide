@@ -1,0 +1,149 @@
+[
+  {
+    "title": "Sample: Python for Beginners",
+    "provider": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+    "category": "Python",
+    "description": "Sample data. External course link; content and access are provided by freeCodeCamp."
+  },
+  {
+    "title": "Sample: Responsive Web Design",
+    "provider": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+    "category": "Web Development",
+    "description": "Sample data. External course link; content and access are provided by freeCodeCamp."
+  },
+  {
+    "title": "Sample: JavaScript Algorithms and Data Structures",
+    "provider": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/",
+    "category": "JavaScript",
+    "description": "Sample data. External course link; content and access are provided by freeCodeCamp."
+  },
+  {
+    "title": "Sample: Data Analysis with Python",
+    "provider": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/learn/data-analysis-with-python/",
+    "category": "Data",
+    "description": "Sample data. External course link; content and access are provided by freeCodeCamp."
+  },
+  {
+    "title": "Sample: Machine Learning with Python",
+    "provider": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/learn/machine-learning-with-python/",
+    "category": "Machine Learning",
+    "description": "Sample data. External course link; content and access are provided by freeCodeCamp."
+  },
+  {
+    "title": "Sample: CS50x Introduction to Computer Science",
+    "provider": "Harvard CS50",
+    "url": "https://cs50.harvard.edu/x/",
+    "category": "Computer Science",
+    "description": "Sample data. External course link; course materials are hosted by Harvard CS50."
+  },
+  {
+    "title": "Sample: CS50P Introduction to Programming with Python",
+    "provider": "Harvard CS50",
+    "url": "https://cs50.harvard.edu/python/",
+    "category": "Python",
+    "description": "Sample data. External course link; course materials are hosted by Harvard CS50."
+  },
+  {
+    "title": "Sample: Khan Academy Computing",
+    "provider": "Khan Academy",
+    "url": "https://www.khanacademy.org/computing",
+    "category": "Computer Science",
+    "description": "Sample data. External learning resource; content is hosted by Khan Academy."
+  },
+  {
+    "title": "Sample: Khan Academy Statistics and Probability",
+    "provider": "Khan Academy",
+    "url": "https://www.khanacademy.org/math/statistics-probability",
+    "category": "Data",
+    "description": "Sample data. External learning resource; content is hosted by Khan Academy."
+  },
+  {
+    "title": "Sample: Azure Fundamentals",
+    "provider": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/training/paths/azure-fundamentals/",
+    "category": "Cloud",
+    "description": "Sample data. External learning path; content is hosted by Microsoft Learn."
+  },
+  {
+    "title": "Sample: Microsoft Learn Python",
+    "provider": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/training/paths/beginner-python/",
+    "category": "Python",
+    "description": "Sample data. External learning path; content is hosted by Microsoft Learn."
+  },
+  {
+    "title": "Sample: Google Data Analytics Certificate",
+    "provider": "Google/Coursera",
+    "url": "https://www.coursera.org/google-certificates/data-analytics-certificate",
+    "category": "Data",
+    "description": "Sample data. External course listing; provider controls access and pricing."
+  },
+  {
+    "title": "Sample: Google IT Support Certificate",
+    "provider": "Google/Coursera",
+    "url": "https://www.coursera.org/professional-certificates/google-it-support",
+    "category": "IT Support",
+    "description": "Sample data. External course listing; provider controls access and pricing."
+  },
+  {
+    "title": "Sample: Kaggle Learn Python",
+    "provider": "Kaggle",
+    "url": "https://www.kaggle.com/learn/python",
+    "category": "Python",
+    "description": "Sample data. External learning resource; content is hosted by Kaggle."
+  },
+  {
+    "title": "Sample: Kaggle Learn Intro to SQL",
+    "provider": "Kaggle",
+    "url": "https://www.kaggle.com/learn/intro-to-sql",
+    "category": "Data",
+    "description": "Sample data. External learning resource; content is hosted by Kaggle."
+  },
+  {
+    "title": "Sample: Kaggle Learn Pandas",
+    "provider": "Kaggle",
+    "url": "https://www.kaggle.com/learn/pandas",
+    "category": "Data",
+    "description": "Sample data. External learning resource; content is hosted by Kaggle."
+  },
+  {
+    "title": "Sample: Cisco Introduction to Cybersecurity",
+    "provider": "Cisco Networking Academy",
+    "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+    "category": "Cybersecurity",
+    "description": "Sample data. External course link; availability is determined by Cisco Networking Academy."
+  },
+  {
+    "title": "Sample: Cisco Networking Basics",
+    "provider": "Cisco Networking Academy",
+    "url": "https://www.netacad.com/courses/networking-basics",
+    "category": "Networking",
+    "description": "Sample data. External course link; availability is determined by Cisco Networking Academy."
+  },
+  {
+    "title": "Sample: Introduction to GitHub",
+    "provider": "GitHub Skills",
+    "url": "https://skills.github.com/",
+    "category": "Version Control",
+    "description": "Sample data. External learning resource; content is hosted by GitHub Skills."
+  },
+  {
+    "title": "Sample: Digital Marketing Certification",
+    "provider": "HubSpot Academy",
+    "url": "https://academy.hubspot.com/courses/digital-marketing",
+    "category": "Marketing",
+    "description": "Sample data. External course link; availability is determined by HubSpot Academy."
+  },
+  {
+    "title": "Sample: Introduction to User Experience Design",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/learn/user-experience-design",
+    "category": "Design",
+    "description": "Sample data. External course listing; provider controls access and pricing."
+  }
+]

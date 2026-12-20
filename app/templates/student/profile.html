@@ -1,0 +1,89 @@
+{% extends "layouts/student.html" %}
+{% from "components/forms.html" import form_field %}
+
+{% block title %}My profile | CareerGuide{% endblock %}
+
+{% block role_content %}
+  <div class="row g-4">
+    <div class="col-xl-4 order-xl-2">
+      <div class="panel-card text-center">
+        {% if profile.photo_path %}
+          <img class="avatar avatar-lg" src="{{ url_for('student.photo', v=profile.photo_path[:8]) }}" alt="Your profile photo">
+        {% else %}
+          <div class="avatar avatar-lg avatar-initials" aria-hidden="true">{{ current_user.name[:1]|upper }}</div>
+        {% endif %}
+        <p class="mt-2 mb-0 fw-semibold">{{ current_user.name }}</p>
+        <p class="small text-muted">{{ current_user.email }}</p>
+        <form method="post" action="{{ url_for('student.upload_photo') }}" enctype="multipart/form-data" class="text-start">
+          {{ photo_form.hidden_tag() }}
+          {{ form_field(photo_form.photo, "JPG, PNG or WebP, up to 2 MB.") }}
+          <button class="btn btn-outline-primary w-100" type="submit">Upload photo</button>
+        </form>
+        {% if profile.photo_path %}
+          <form method="post" action="{{ url_for('student.remove_photo') }}" class="mt-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-link text-danger btn-sm" type="submit">Remove photo</button>
+          </form>
+        {% endif %}
+      </div>
+      <div class="panel-card mt-3">{% include "student/_completion.html" %}</div>
+    </div>
+
+    <div class="col-xl-8 order-xl-1">
+      <div class="panel-card">
+        <h2 class="h5">Personal and academic details</h2>
+        <form method="post" action="{{ url_for('student.profile') }}" novalidate>
+          {{ profile_form.hidden_tag() }}
+          <div class="row">
+            <div class="col-md-6">{{ form_field(profile_form.name) }}</div>
+            <div class="col-md-6">{{ form_field(profile_form.phone) }}</div>
+            <div class="col-md-6">{{ form_field(profile_form.university) }}</div>
+            <div class="col-md-6">{{ form_field(profile_form.degree) }}</div>
+            <div class="col-md-6">{{ form_field(profile_form.preferred_field) }}</div>
+            <div class="col-md-6">{{ form_field(profile_form.interests, "Separate interests with commas.") }}</div>
+          </div>
+          {{ form_field(profile_form.experience) }}
+          {% if interests %}
+            <p class="small text-muted mb-1">Saved interests:</p>
+            <p>{% for item in interests %}<span class="chip">{{ item }}</span>{% endfor %}</p>
+          {% endif %}
+          <button class="btn btn-primary" type="submit">Save profile</button>
+        </form>
+      </div>
+
+      <div class="panel-card mt-4">
+        <h2 class="h5">Education</h2>
+        {% if education %}
+          <ul class="list-unstyled education-list">
+            {% for entry in education %}
+              <li>
+                <div>
+                  <strong>{{ entry.degree }}</strong>{% if entry.field_of_study %}, {{ entry.field_of_study }}{% endif %}<br>
+                  <span class="text-muted small">{{ entry.institution }}{% if entry.start_year or entry.end_year %} · {{ entry.start_year or "?" }} to {{ entry.end_year or "present" }}{% endif %}</span>
+                </div>
+                <form method="post" action="{{ url_for('student.delete_education', education_id=entry.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-outline-danger btn-sm" type="submit" aria-label="Remove {{ entry.degree }}">Remove</button>
+                </form>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">No education added yet.</p>
+        {% endif %}
+        <h3 class="h6 mt-3">Add education</h3>
+        <form method="post" action="{{ url_for('student.add_education') }}" novalidate>
+          {{ education_form.hidden_tag() }}
+          <div class="row">
+            <div class="col-md-6">{{ form_field(education_form.institution) }}</div>
+            <div class="col-md-6">{{ form_field(education_form.degree) }}</div>
+            <div class="col-md-6">{{ form_field(education_form.field_of_study) }}</div>
+            <div class="col-md-3">{{ form_field(education_form.start_year) }}</div>
+            <div class="col-md-3">{{ form_field(education_form.end_year) }}</div>
+          </div>
+          <button class="btn btn-outline-primary" type="submit">Add education</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

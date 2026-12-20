@@ -1,0 +1,34 @@
+{% extends "layouts/student.html" %}
+{% from "components/cards.html" import stat_card, empty_state %}
+
+{% block title %}Student dashboard | CareerGuide{% endblock %}
+
+{% block role_content %}
+  <div class="welcome-panel">
+    <p class="eyebrow">Student area</p>
+    <h2 class="h4">Welcome, {{ current_user.name.split()[0] }}</h2>
+    <p class="text-muted mb-0">A complete profile gives better career matches in the next phase.</p>
+  </div>
+  <div class="row g-3 my-1">
+    <div class="col-md-4">
+      <div class="panel-card h-100">{% include "student/_completion.html" %}
+        <a class="btn btn-primary btn-sm mt-3" href="{{ url_for('student.profile') }}">{{ "Edit profile" if completion.percent == 100 else "Complete your profile" }}</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      {% if top_matches %}
+        <div class="panel-card h-100">
+          <h3 class="h6">Top career matches</h3>
+          <ol class="ps-3 mb-2">
+            {% for r in top_matches %}<li><a href="{{ url_for('student.career_detail', career_id=r.career.id) }}">{{ r.career.title }}</a> <strong>{{ r.percent|round(0)|int }}%</strong></li>{% endfor %}
+          </ol>
+          <a class="small" href="{{ url_for('student.careers') }}">See all matches</a>
+        </div>
+      {% else %}
+        {{ stat_card("Career matches", "–", "Add technical skills to see your matches.") }}
+      {% endif %}
+    </div>
+    <div class="col-md-4">{{ stat_card("Applications", "–", "Jobs and applications arrive in phase 6.") }}</div>
+  </div>
+  {{ empty_state("Nothing else to show yet", "Add your skills so the recommendation engine has something to work with.") }}
+{% endblock %}

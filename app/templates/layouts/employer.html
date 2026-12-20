@@ -1,0 +1,19 @@
+{% extends "layouts/role_base.html" %}
+{% set workspace_role = "employer" %}
+
+{% block title %}Employer workspace | CareerGuide{% endblock %}
+
+{% block role_navigation %}
+  <li><a class="sidebar-link {{ 'active' if request.endpoint == 'employer.dashboard' }}" href="{{ url_for('employer.dashboard') }}">Company overview</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.view_args and request.view_args.get('kind') == 'jobs' and request.endpoint and request.endpoint.startswith('employer.listing') }}" href="{{ url_for('employer.listings', kind='jobs') }}">My jobs</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.view_args and request.view_args.get('kind') == 'internships' and request.endpoint and request.endpoint.startswith('employer.listing') }}" href="{{ url_for('employer.listings', kind='internships') }}">My internships</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint in ('employer.applications', 'employer.application_detail') }}" href="{{ url_for('employer.applications') }}">Applicants</a></li>
+{% endblock %}
+
+{% block role_content %}
+  <div class="empty-state-panel">
+    <span class="eyebrow">Employer area</span>
+    <h2 class="h4 mt-2">Your hiring workspace starts here</h2>
+    <p class="text-muted mb-0">Company profiles, listings and applicant tools will be added in their roadmap phases.</p>
+  </div>
+{% endblock %}

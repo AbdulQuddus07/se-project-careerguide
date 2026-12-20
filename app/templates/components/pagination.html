@@ -1,0 +1,32 @@
+{% macro pagination(page, total_pages, endpoint, query_args=None) -%}
+  {% if total_pages > 1 %}
+    {% set preserved_args = query_args or {} %}
+    <nav class="mt-4" aria-label="Pagination">
+      <ul class="pagination justify-content-center">
+        <li class="page-item{% if page <= 1 %} disabled{% endif %}">
+          {% if page <= 1 %}
+            <span class="page-link" aria-disabled="true">Previous</span>
+          {% else %}
+            <a class="page-link" href="{{ url_for(endpoint, page=page - 1, **preserved_args) }}">Previous</a>
+          {% endif %}
+        </li>
+        {% for page_number in page_window(page, total_pages) %}
+          <li class="page-item{% if page_number == page %} active{% endif %}">
+            {% if page_number == page %}
+              <span class="page-link" aria-current="page">{{ page_number }}</span>
+            {% else %}
+              <a class="page-link" href="{{ url_for(endpoint, page=page_number, **preserved_args) }}">{{ page_number }}</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+        <li class="page-item{% if page >= total_pages %} disabled{% endif %}">
+          {% if page >= total_pages %}
+            <span class="page-link" aria-disabled="true">Next</span>
+          {% else %}
+            <a class="page-link" href="{{ url_for(endpoint, page=page + 1, **preserved_args) }}">Next</a>
+          {% endif %}
+        </li>
+      </ul>
+    </nav>
+  {% endif %}
+{%- endmacro %}

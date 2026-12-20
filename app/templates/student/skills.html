@@ -1,0 +1,55 @@
+{% extends "layouts/student.html" %}
+{% from "components/forms.html" import form_field %}
+
+{% block title %}My skills | CareerGuide{% endblock %}
+
+{% macro skill_list(title, rows, empty_text) %}
+  <h3 class="h6">{{ title }}</h3>
+  {% if rows %}
+    <ul class="list-unstyled skill-list">
+      {% for student_skill, skill in rows %}
+        <li>
+          <div>
+            <strong>{{ skill.name }}</strong>
+            <span class="small text-muted d-block">{{ levels[student_skill.proficiency] }}</span>
+            <span class="level-dots" aria-label="Level {{ student_skill.proficiency }} of 5">
+              {% for i in range(1, 6) %}<span class="dot {{ 'on' if i <= student_skill.proficiency }}"></span>{% endfor %}
+            </span>
+          </div>
+          <form method="post" action="{{ url_for('student.delete_skill', student_skill_id=student_skill.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-outline-danger btn-sm" type="submit" aria-label="Remove {{ skill.name }}">Remove</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted small">{{ empty_text }}</p>
+  {% endif %}
+{% endmacro %}
+
+{% block role_content %}
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="panel-card">
+        <h2 class="h5">Your skills</h2>
+        {{ skill_list("Technical skills", grouped.technical, "No technical skills yet. Add at least three.") }}
+        <hr>
+        {{ skill_list("Soft skills", grouped.soft, "No soft skills yet. Add at least one.") }}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="panel-card">
+        <h2 class="h5">Add or update a skill</h2>
+        <p class="small text-muted">Choosing a skill you already have changes its level.</p>
+        <form method="post" action="{{ url_for('student.save_skill') }}" novalidate>
+          {{ form.hidden_tag() }}
+          {{ form_field(form.skill_id) }}
+          {{ form_field(form.proficiency) }}
+          <button class="btn btn-primary w-100" type="submit">Save skill</button>
+        </form>
+      </div>
+      <div class="panel-card mt-3">{% include "student/_completion.html" %}</div>
+    </div>
+  </div>
+{% endblock %}

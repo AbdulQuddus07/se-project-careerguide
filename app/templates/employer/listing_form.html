@@ -1,0 +1,31 @@
+{% extends "layouts/employer.html" %}
+{% from "components/forms.html" import form_field %}
+
+{% block title %}{{ "Edit" if listing else "Post" }} {{ kind[:-1] }} | CareerGuide{% endblock %}
+
+{% block role_content %}
+  <div class="panel-card" style="max-width: 46rem">
+    <h2 class="h4">{{ "Edit" if listing else "Post" }} {{ "a job" if kind == "jobs" else "an internship" }}</h2>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ form_field(form.title) }}
+      <div class="row">
+        <div class="col-md-6">{{ form_field(form.category) }}</div>
+        <div class="col-md-6">{{ form_field(form.location) }}</div>
+        {% if kind == 'jobs' %}
+          <div class="col-md-6">{{ form_field(form.job_type) }}</div>
+          <div class="col-md-6">{{ form_field(form.experience_level) }}</div>
+          <div class="col-md-6">{{ form_field(form.salary_min) }}</div>
+          <div class="col-md-6">{{ form_field(form.salary_max) }}</div>
+        {% else %}
+          <div class="col-md-6">{{ form_field(form.duration_months) }}</div>
+          <div class="col-md-6">{{ form_field(form.stipend) }}</div>
+        {% endif %}
+      </div>
+      {{ form_field(form.description) }}
+      {{ form_field(form.requirements) }}
+      <button class="btn btn-primary" type="submit">{{ "Save changes" if listing else "Post" }}</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('employer.listings', kind=kind) }}">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

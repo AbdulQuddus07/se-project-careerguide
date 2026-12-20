@@ -1,0 +1,392 @@
+[
+  {
+    "category": "Software Engineering",
+    "difficulty": "easy",
+    "question": "What is the primary purpose of version control systems like Git?",
+    "options": [
+      "To compile source code faster",
+      "To track changes, collaborate, and manage code history",
+      "To automatically deploy applications to production",
+      "To encrypt database passwords"
+    ],
+    "correct": 1,
+    "explanation": "Git tracks changes to files over time, enabling collaboration, branching, and rollback to previous states."
+  },
+  {
+    "category": "Software Engineering",
+    "difficulty": "easy",
+    "question": "Which HTTP status code indicates that a resource was successfully created?",
+    "options": [
+      "200 OK",
+      "201 Created",
+      "204 No Content",
+      "301 Moved Permanently"
+    ],
+    "correct": 1,
+    "explanation": "201 Created indicates that the request has succeeded and has led to the creation of a resource."
+  },
+  {
+    "category": "Software Engineering",
+    "difficulty": "medium",
+    "question": "What is the time complexity of searching for an element in a balanced binary search tree (BST)?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "correct": 1,
+    "explanation": "In a balanced BST, each comparison halves the remaining search space, giving O(log n) time complexity."
+  },
+  {
+    "category": "Software Engineering",
+    "difficulty": "medium",
+    "question": "Which principle of SOLID states that a class should have only one reason to change?",
+    "options": [
+      "Open/Closed Principle",
+      "Liskov Substitution Principle",
+      "Single Responsibility Principle",
+      "Dependency Inversion Principle"
+    ],
+    "correct": 2,
+    "explanation": "The Single Responsibility Principle (SRP) states that a class or module should have one, and only one, reason to change."
+  },
+  {
+    "category": "Software Engineering",
+    "difficulty": "hard",
+    "question": "What is the main advantage of using database connection pooling in a web application?",
+    "options": [
+      "It eliminates the need for SQL indexes",
+      "It reuses existing database connections to reduce connection overhead",
+      "It automatically encrypts all table columns",
+      "It converts SQL queries into NoSQL documents"
+    ],
+    "correct": 1,
+    "explanation": "Connection pooling maintains a cache of database connections so they can be reused, avoiding the cost of opening a new connection per request."
+  },
+  {
+    "category": "Software Engineering",
+    "difficulty": "medium",
+    "question": "In RESTful API design, which HTTP method is idempotent and typically used to replace an entire resource?",
+    "options": [
+      "POST",
+      "PUT",
+      "PATCH",
+      "CONNECT"
+    ],
+    "correct": 1,
+    "explanation": "PUT replaces the target resource with the request payload and is idempotent—repeating the same PUT request produces the same state."
+  },
+  {
+    "category": "Software Engineering",
+    "difficulty": "easy",
+    "question": "What does CSRF stand for in web security?",
+    "options": [
+      "Cross-Site Request Forgery",
+      "Client-Side Rendering Framework",
+      "Cross-Server Response Filter",
+      "Cached Session Resource File"
+    ],
+    "correct": 0,
+    "explanation": "Cross-Site Request Forgery (CSRF) tricks an authenticated user's browser into submitting unintended requests to a trusted site."
+  },
+  {
+    "category": "Software Engineering",
+    "difficulty": "hard",
+    "question": "Which caching strategy writes data to the cache and the backing database at the same time?",
+    "options": [
+      "Write-behind (write-back)",
+      "Write-through",
+      "Cache-aside",
+      "Read-through"
+    ],
+    "correct": 1,
+    "explanation": "Write-through updates both the cache and the underlying database synchronously, ensuring strong consistency at the cost of write latency."
+  },
+  {
+    "category": "Data & AI",
+    "difficulty": "easy",
+    "question": "In supervised machine learning, what is the purpose of a validation set?",
+    "options": [
+      "To train the model's weights",
+      "To tune hyperparameters and evaluate model generalization during development",
+      "To replace the training dataset",
+      "To deploy the model to production"
+    ],
+    "correct": 1,
+    "explanation": "The validation set is used to tune hyperparameters and detect overfitting without touching the final test set."
+  },
+  {
+    "category": "Data & AI",
+    "difficulty": "medium",
+    "question": "Which metric is most appropriate for evaluating a binary classifier on a heavily imbalanced dataset?",
+    "options": [
+      "Accuracy",
+      "F1-score or Precision-Recall AUC",
+      "Mean Squared Error",
+      "R-squared"
+    ],
+    "correct": 1,
+    "explanation": "Accuracy can be misleading on imbalanced datasets; F1-score and PR-AUC better reflect performance on the minority class."
+  },
+  {
+    "category": "Data & AI",
+    "difficulty": "medium",
+    "question": "What does SQL's GROUP BY clause do?",
+    "options": [
+      "Sorts rows in ascending order",
+      "Aggregates rows that share a common value into summary rows",
+      "Joins two tables on a foreign key",
+      "Deletes duplicate rows from a table"
+    ],
+    "correct": 1,
+    "explanation": "GROUP BY groups rows with the same values into summary rows, typically used with aggregate functions like COUNT, SUM, or AVG."
+  },
+  {
+    "category": "Data & AI",
+    "difficulty": "hard",
+    "question": "What is the primary cause of overfitting in a machine learning model?",
+    "options": [
+      "The model is too simple to capture the underlying trend",
+      "The model learns noise and specific details of the training data that do not generalize",
+      "The learning rate is too small",
+      "The dataset has too many features removed"
+    ],
+    "correct": 1,
+    "explanation": "Overfitting occurs when a model memorizes noise in the training data, performing well on training data but poorly on unseen data."
+  },
+  {
+    "category": "Data & AI",
+    "difficulty": "easy",
+    "question": "Which Python library is most commonly used for tabular data manipulation and analysis?",
+    "options": [
+      "Flask",
+      "Pandas",
+      "Pygame",
+      "ReportLab"
+    ],
+    "correct": 1,
+    "explanation": "Pandas provides DataFrames and Series for fast, expressive data manipulation and analysis in Python."
+  },
+  {
+    "category": "Data & AI",
+    "difficulty": "medium",
+    "question": "In relational databases, what is a foreign key?",
+    "options": [
+      "A key used to encrypt database backups",
+      "A column that uniquely identifies each row in its own table",
+      "A column that references the primary key of another table to enforce referential integrity",
+      "An index that speeds up full-text search"
+    ],
+    "correct": 2,
+    "explanation": "A foreign key links a row in one table to a primary key in another table, maintaining referential integrity."
+  },
+  {
+    "category": "Cybersecurity",
+    "difficulty": "easy",
+    "question": "What does the 'CIA' triad stand for in information security?",
+    "options": [
+      "Control, Inspection, Auditing",
+      "Confidentiality, Integrity, Availability",
+      "Cryptography, Identity, Authentication",
+      "Compliance, Isolation, Access"
+    ],
+    "correct": 1,
+    "explanation": "The CIA triad—Confidentiality, Integrity, and Availability—is the foundational model for information security."
+  },
+  {
+    "category": "Cybersecurity",
+    "difficulty": "medium",
+    "question": "Why should passwords be hashed with a salt before storing them in a database?",
+    "options": [
+      "To make passwords shorter",
+      "To allow the server to decrypt and email the password later",
+      "To prevent precomputed rainbow table attacks and ensure identical passwords have different hashes",
+      "To speed up SQLite queries"
+    ],
+    "correct": 2,
+    "explanation": "Salting adds unique random data to each password before hashing, defeating rainbow tables and hiding identical passwords."
+  },
+  {
+    "category": "Cybersecurity",
+    "difficulty": "medium",
+    "question": "Which vulnerability allows an attacker to execute arbitrary SQL commands through unvalidated user input?",
+    "options": [
+      "Cross-Site Scripting (XSS)",
+      "SQL Injection (SQLi)",
+      "Buffer Overflow",
+      "DNS Spoofing"
+    ],
+    "correct": 1,
+    "explanation": "SQL Injection occurs when untrusted input is concatenated into SQL queries instead of using parameterized queries/ORM bindings."
+  },
+  {
+    "category": "Cybersecurity",
+    "difficulty": "hard",
+    "question": "What is the principle of least privilege?",
+    "options": [
+      "Giving all users admin access by default",
+      "Granting users and processes only the minimum permissions necessary to perform their tasks",
+      "Requiring users to change passwords every day",
+      "Blocking all outbound network traffic"
+    ],
+    "correct": 1,
+    "explanation": "Least privilege minimizes the blast radius of a compromised account or process by limiting access to only what is required."
+  },
+  {
+    "category": "Cybersecurity",
+    "difficulty": "easy",
+    "question": "What is the purpose of HTTPS compared to HTTP?",
+    "options": [
+      "It compresses images automatically",
+      "It encrypts communication between client and server using TLS",
+      "It removes the need for DNS",
+      "It stores cookies in localStorage"
+    ],
+    "correct": 1,
+    "explanation": "HTTPS wraps HTTP in TLS encryption, protecting data in transit from eavesdropping and tampering."
+  },
+  {
+    "category": "Cloud & DevOps",
+    "difficulty": "easy",
+    "question": "What is the main benefit of containerization (e.g., Docker)?",
+    "options": [
+      "It replaces the need for an operating system kernel",
+      "It packages an application and its dependencies so it runs consistently across environments",
+      "It automatically writes unit tests",
+      "It eliminates all network latency"
+    ],
+    "correct": 1,
+    "explanation": "Containers bundle code, runtime, and dependencies together, ensuring consistent behavior from development to production."
+  },
+  {
+    "category": "Cloud & DevOps",
+    "difficulty": "medium",
+    "question": "What does CI/CD stand for?",
+    "options": [
+      "Code Inspection / Code Deployment",
+      "Continuous Integration / Continuous Delivery (or Deployment)",
+      "Container Isolation / Cloud Distribution",
+      "Centralized Infrastructure / Continuous Debugging"
+    ],
+    "correct": 1,
+    "explanation": "CI/CD automates building, testing, and deploying code changes reliably and frequently."
+  },
+  {
+    "category": "Cloud & DevOps",
+    "difficulty": "medium",
+    "question": "Which type of scaling adds more machines to a pool rather than increasing the power of a single machine?",
+    "options": [
+      "Vertical scaling",
+      "Horizontal scaling",
+      "Diagonal scaling",
+      "Static scaling"
+    ],
+    "correct": 1,
+    "explanation": "Horizontal scaling (scaling out) adds more instances/nodes, whereas vertical scaling (scaling up) adds CPU/RAM to one machine."
+  },
+  {
+    "category": "Product & Design",
+    "difficulty": "easy",
+    "question": "What is a Minimum Viable Product (MVP)?",
+    "options": [
+      "A product with every possible feature built before launch",
+      "A version of a product with just enough features to satisfy early users and gather feedback",
+      "A internal-only prototype that is never shown to users",
+      "A final release after 5 years of development"
+    ],
+    "correct": 1,
+    "explanation": "An MVP lets teams validate assumptions with real users quickly while minimizing wasted effort."
+  },
+  {
+    "category": "Product & Design",
+    "difficulty": "medium",
+    "question": "In Agile Scrum, what is the primary purpose of a Sprint Retrospective?",
+    "options": [
+      "To demo new features to external stakeholders",
+      "To reflect on the past sprint and identify process improvements for the team",
+      "To assign blame for missed deadlines",
+      "To estimate story points for the next year"
+    ],
+    "correct": 1,
+    "explanation": "The Sprint Retrospective is an internal team meeting to inspect how the sprint went and plan concrete improvements."
+  },
+  {
+    "category": "HR & Behavioral",
+    "difficulty": "easy",
+    "question": "What does the STAR method stand for when answering behavioral interview questions?",
+    "options": [
+      "Skill, Talent, Attitude, Result",
+      "Situation, Task, Action, Result",
+      "Strategy, Team, Analysis, Review",
+      "Summary, Timeline, Achievement, Reflection"
+    ],
+    "correct": 1,
+    "explanation": "STAR (Situation, Task, Action, Result) structures behavioral answers clearly around concrete examples and measurable outcomes."
+  },
+  {
+    "category": "HR & Behavioral",
+    "difficulty": "easy",
+    "question": "When asked 'What is your greatest weakness?', what is the best approach?",
+    "options": [
+      "Say you have no weaknesses",
+      "Name a genuine area for growth and explain the concrete steps you are taking to improve it",
+      "List a core requirement of the job as something you cannot do",
+      "Blame previous teammates"
+    ],
+    "correct": 1,
+    "explanation": "Interviewers look for self-awareness and a growth mindset—showing how you actively address a real weakness."
+  },
+  {
+    "category": "HR & Behavioral",
+    "difficulty": "medium",
+    "question": "How should you handle a disagreement with a teammate over a technical decision?",
+    "options": [
+      "Ignore their input and merge your code anyway",
+      "Discuss trade-offs objectively using data/requirements and align on the best solution for the project",
+      "Escalate immediately to HR without talking to them",
+      "Avoid code reviews altogether"
+    ],
+    "correct": 1,
+    "explanation": "Constructive, evidence-based discussion focused on project goals demonstrates professionalism and collaboration."
+  },
+  {
+    "category": "HR & Behavioral",
+    "difficulty": "medium",
+    "question": "What is the best way to prepare for 'Tell me about yourself' in an interview?",
+    "options": [
+      "Recite your entire life story from childhood",
+      "Give a concise 60-90 second summary of your background, key projects/skills, and why you are excited about this role",
+      "Read your CV word for word",
+      "Ask the interviewer to skip the question"
+    ],
+    "correct": 1,
+    "explanation": "A focused present-past-future pitch connects your experience directly to the role you are interviewing for."
+  },
+  {
+    "category": "HR & Behavioral",
+    "difficulty": "easy",
+    "question": "Why is it important to ask thoughtful questions at the end of an interview?",
+    "options": [
+      "It wastes time so they ask fewer technical questions",
+      "It demonstrates genuine interest, preparation, and helps you evaluate if the role is a good fit",
+      "It guarantees an immediate job offer",
+      "It is only required for senior executives"
+    ],
+    "correct": 1,
+    "explanation": "Interviews are a two-way evaluation; good questions show curiosity and engagement."
+  },
+  {
+    "category": "HR & Behavioral",
+    "difficulty": "medium",
+    "question": "If you realize you made a mistake in a project close to a deadline, what should you do first?",
+    "options": [
+      "Hide it and hope nobody notices",
+      "Communicate early, assess the impact, and propose a clear plan to fix or mitigate it",
+      "Delete the repository",
+      "Blame the requirements document"
+    ],
+    "correct": 1,
+    "explanation": "Early, transparent communication paired with a mitigation plan builds trust and minimizes impact."
+  }
+]

@@ -1,0 +1,22 @@
+{% extends "auth/_auth_card.html" %}
+{% from "components/forms.html" import form_field %}
+
+{% block title %}Forgot password | CareerGuide{% endblock %}
+
+{% block auth_content %}
+  <p class="eyebrow">Password help</p>
+  <h1 class="h3">Reset your password</h1>
+  <p class="text-muted small">Enter your email and a reset link will be created.</p>
+  {% if dev_link %}
+    <div class="dev-link-box" role="note">
+      <strong>Development mode:</strong> no email server is configured, so the link is shown here.
+      <a class="d-block mt-2 text-break" href="{{ dev_link }}">{{ dev_link }}</a>
+    </div>
+  {% endif %}
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ form_field(form.email) }}
+    <button class="btn btn-primary w-100" type="submit">Create reset link</button>
+  </form>
+  <p class="auth-switch"><a href="{{ url_for('auth.login') }}">Back to log in</a></p>
+{% endblock %}

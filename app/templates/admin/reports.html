@@ -1,0 +1,43 @@
+{% extends "layouts/admin.html" %}
+{% block title %}Reports & Audit · Admin · CareerGuide{% endblock %}
+
+{% block role_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-1">Platform Reports & Audit Log</h1>
+    <p class="text-muted mb-0">Export platform data or review recent administrative actions.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('admin.export_csv') }}" class="btn btn-primary btn-sm">Download CSV Report</a>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white"><h2 class="h5 mb-0">Recent Audit Events</h2></div>
+  <div class="table-responsive">
+    <table class="table table-sm mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Time</th>
+          <th>User ID</th>
+          <th>Action</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.created_at.strftime('%Y-%m-%d %H:%M') if log.created_at else '-' }}</td>
+          <td>{{ log.user_id or '-' }}</td>
+          <td><code>{{ log.action }}</code></td>
+          <td class="small text-muted">{{ log.details or '' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted py-4">No audit events recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+venv/
+__pycache__/
+*.pyc
+.env
+instance/
+uploads/
+logs/
+*.sqlite3
+*.db
+.coverage
+htmlcov/
+.pytest_cache/
+.vscode/*
+!.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json

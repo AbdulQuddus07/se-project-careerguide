@@ -1,0 +1,35 @@
+{% extends layout %}
+{% from "components/cards.html" import empty_state %}
+
+{% block title %}Notifications | CareerGuide{% endblock %}
+
+{% block role_content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Notifications</h2>
+    {% if items|selectattr('is_read', 'false')|list %}
+      <form method="post" action="{{ url_for('notifications.read_all') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-outline-primary btn-sm" type="submit">Mark all as read</button>
+      </form>
+    {% endif %}
+  </div>
+  {% if items %}
+    <ul class="list-unstyled notification-list panel-card p-0">
+      {% for n in items %}
+        <li class="{{ '' if n.is_read else 'unread' }}">
+          <div>
+            <strong>{{ n.title }}</strong>
+            <p class="mb-0">{{ n.message }}</p>
+            <span class="small text-muted">{{ n.created_at.strftime('%d %b %Y, %H:%M') }} UTC</span>
+          </div>
+          <form method="post" action="{{ url_for('notifications.read_one', notification_id=n.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-outline-secondary btn-sm" type="submit">{{ "Open" if n.link else "Mark read" }}</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    {{ empty_state("No notifications", "You will be told here when something happens, like a new application.") }}
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "layouts/student.html" %}
+{% block title %}Interview Prep · CareerGuide{% endblock %}
+
+{% block role_content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h1 class="h3 mb-1">Interview Preparation</h1>
+      <p class="text-muted mb-0">Practice technical and HR multiple-choice quizzes and track your scores.</p>
+    </div>
+    <a href="{{ url_for('student.dashboard') }}" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-white">
+          <h2 class="h5 mb-0">Start a Practice Quiz</h2>
+        </div>
+        <div class="card-body">
+          <form method="get" action="{{ url_for('student.interview_quiz') }}">
+            <div class="mb-3">
+              <label for="category_id" class="form-label">Category</label>
+              <select name="category_id" id="category_id" class="form-select">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat.id }}">{{ cat.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="difficulty" class="form-label">Difficulty</label>
+              <select name="difficulty" id="difficulty" class="form-select">
+                <option value="">Any Difficulty</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="count" class="form-label">Number of Questions</label>
+              <select name="count" id="count" class="form-select">
+                <option value="5" selected>5 Questions</option>
+                <option value="10">10 Questions</option>
+                <option value="15">15 Questions</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Start Quiz</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card shadow-sm mt-4 border-primary">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h5 mb-0">✨ Generate AI Practice Quiz</h2>
+        </div>
+        <div class="card-body">
+          <form method="post" action="{{ url_for('student.interview_ai_quiz') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+              <label for="ai_topic" class="form-label">Topic or Skill</label>
+              <input type="text" name="topic" id="ai_topic" class="form-control" placeholder="e.g. Python OOP, SQL Joins, System Design" required>
+            </div>
+            <div class="mb-3">
+              <label for="ai_diff" class="form-label">Difficulty</label>
+              <select name="difficulty" id="ai_diff" class="form-select">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="ai_count" class="form-label">Questions</label>
+              <select name="count" id="ai_count" class="form-select">
+                <option value="3">3 Questions</option>
+                <option value="5" selected>5 Questions</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-outline-primary w-100">✨ Generate AI Quiz</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+          <h2 class="h5 mb-0">Recent Quiz History</h2>
+          <span class="badge bg-secondary">{{ history|length }} attempts</span>
+        </div>
+        <div class="card-body p-0">
+          {% if history %}
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Questions</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item, cat_name in history %}
+                <tr>
+                  <td>{{ item.created_at.strftime('%Y-%m-%d %H:%M') if item.created_at else '-' }}</td>
+                  <td>{{ cat_name }}</td>
+                  <td>{{ item.total_questions }}</td>
+                  <td>
+                    <span class="badge {% if item.score >= 70 %}bg-success{% elif item.score >= 40 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                      {{ "%.1f"|format(item.score) }}%
+                    </span>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="p-4 text-center text-muted">
+            No quizzes completed yet. Start your first practice quiz on the left!
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

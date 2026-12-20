@@ -1,0 +1,19 @@
+{% extends "layouts/role_base.html" %}
+{% set workspace_role = "admin" %}
+
+{% block title %}Admin workspace | CareerGuide{% endblock %}
+
+{% block role_navigation %}
+  <li><a class="sidebar-link {{ 'active' if request.endpoint == 'admin.employers' }}" href="{{ url_for('admin.employers') }}">User management</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint == 'admin.courses' }}" href="{{ url_for('admin.courses') }}">Courses</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint == 'admin.engine_weights' }}" href="{{ url_for('admin.engine_weights') }}">Engine weights</a></li>
+  <li><a class="sidebar-link {{ 'active' if request.endpoint == 'admin.reports' }}" href="{{ url_for('admin.reports') }}">Reports</a></li>
+{% endblock %}
+
+{% block role_content %}
+  <div class="empty-state-panel">
+    <span class="eyebrow">Administration area</span>
+    <h2 class="h4 mt-2">Platform management starts here</h2>
+    <p class="text-muted mb-0">Administrative tools will be added in their roadmap phases.</p>
+  </div>
+{% endblock %}

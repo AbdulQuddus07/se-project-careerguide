@@ -1,0 +1,53 @@
+{% extends "layouts/employer.html" %}
+{% from "components/cards.html" import stat_card, empty_state %}
+
+{% block title %}Employer dashboard | CareerGuide{% endblock %}
+
+{% block role_content %}
+  {% if not current_user.is_verified %}
+    <div class="alert alert-warning" role="status">
+      Your company account is waiting for administrator verification. You can post jobs once it is verified.
+    </div>
+  {% endif %}
+  <div class="welcome-panel">
+    <p class="eyebrow">Employer area</p>
+    <h2 class="h4">Welcome, {{ current_user.name.split()[0] }}</h2>
+    <p class="text-muted mb-0">{{ current_user.employer_profile.company_name if current_user.employer_profile else "Your company" }}</p>
+  </div>
+  <div class="row g-3 my-1">
+    <div class="col-md-3">{{ stat_card("Verification", "Verified" if current_user.is_verified else "Pending") }}</div>
+    <div class="col-md-3">{{ stat_card("Open jobs", open_jobs) }}</div>
+    <div class="col-md-3">{{ stat_card("Open internships", open_internships) }}</div>
+    <div class="col-md-3">{{ stat_card("Applications received", applicants) }}</div>
+  </div>
+  <div class="row g-3 my-1">
+    <div class="col-md-4">{{ stat_card("Awaiting review", status_counts.pending, "New applications to look at.") }}</div>
+    <div class="col-md-4">{{ stat_card("Shortlisted", status_counts.shortlisted) }}</div>
+    <div class="col-md-4">{{ stat_card("Interviews", status_counts.interview) }}</div>
+  </div>
+
+  <div class="panel-card mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h5 mb-0">Recent applicants</h2>
+      <a class="small" href="{{ url_for('employer.applications') }}">See all</a>
+    </div>
+    {% if recent %}
+      <ul class="list-unstyled mb-0">
+        {% for a in recent %}
+          <li class="d-flex justify-content-between py-2 border-top">
+            <span><a href="{{ url_for('employer.application_detail', application_id=a.id) }}">{{ a.student_profile.user.name }}</a>
+              <span class="text-muted small">for {{ a.listing.title }}</span></span>
+            <span class="small text-muted">{{ a.created_at.strftime('%d %b') }} · {{ a.status|capitalize }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted mb-0">No applications yet.</p>
+    {% endif %}
+  </div>
+
+  <p class="mt-3">
+    <a class="btn btn-primary" href="{{ url_for('employer.listings', kind='jobs') }}">Manage jobs</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('employer.listings', kind='internships') }}">Manage internships</a>
+  </p>
+{% endblock %}

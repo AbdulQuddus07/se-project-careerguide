@@ -1,0 +1,35 @@
+{% extends "layouts/student.html" %}
+{% from "components/badges.html" import status_badge %}
+{% from "components/cards.html" import empty_state %}
+
+{% block title %}My applications | CareerGuide{% endblock %}
+
+{% block role_content %}
+  {% if applications %}
+    <div class="panel-card p-0">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead><tr><th>Role</th><th>Company</th><th>Type</th><th>Applied</th><th>Status</th><th>Updated</th><th><span class="visually-hidden">CV</span></th></tr></thead>
+          <tbody>
+            {% for application in applications %}
+              {% set listing = application.listing %}
+              <tr>
+                <td><a href="{{ url_for('student.listing_detail', kind=application.kind, listing_id=listing.id) }}">{{ listing.title }}</a></td>
+                <td>{{ listing.employer_profile.company_name }}</td>
+                <td>{{ "Job" if application.kind == "jobs" else "Internship" }}</td>
+                <td>{{ application.created_at.strftime('%d %b %Y') }}</td>
+                <td>{{ status_badge(application.status) }}</td>
+                <td class="small text-muted">{{ application.updated_at.strftime('%d %b %Y') }}</td>
+                <td>{% if application.cv_filename %}<a class="small" href="{{ url_for('applications.cv', application_id=application.id) }}">My CV</a>{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small text-muted mt-2">Closed listings can no longer be opened, but your application stays here.</p>
+  {% else %}
+    {{ empty_state("No applications yet", "Browse jobs or internships and apply with your CV.") }}
+    <p class="text-center"><a class="btn btn-primary" href="{{ url_for('student.browse', kind='jobs') }}">Browse jobs</a></p>
+  {% endif %}
+{% endblock %}

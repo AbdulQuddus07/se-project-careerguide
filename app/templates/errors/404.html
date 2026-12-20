@@ -1,0 +1,12 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Page not found | CareerGuide{% endblock %}
+
+{% block public_content %}
+  <section class="error-page container">
+    <p class="eyebrow">404 · Page not found</p>
+    <h1>We could not find that page.</h1>
+    <p class="text-muted">Check the address or return to the CareerGuide home page.</p>
+    <a class="btn btn-primary" href="{{ url_for('main.index') }}">Return to CareerGuide</a>
+  </section>
+{% endblock %}

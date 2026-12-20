@@ -1,0 +1,8 @@
+{% macro status_badge(status) -%}
+  {% set styles = {"pending": "secondary", "shortlisted": "info", "interview": "primary", "accepted": "success", "rejected": "danger"} %}
+  <span class="badge text-bg-{{ styles.get(status, 'secondary') }}">{{ status|capitalize }}</span>
+{%- endmacro %}
+
+{% macro open_badge(is_active) -%}
+  {% if is_active %}<span class="badge text-bg-success">Open</span>{% else %}<span class="badge text-bg-secondary">Closed</span>{% endif %}
+{%- endmacro %}

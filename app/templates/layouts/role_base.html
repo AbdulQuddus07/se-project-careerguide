@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block body %}
+  <div class="role-layout">
+    <div class="role-mobile-bar">
+      <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse"
+              data-bs-target="#roleNavigation" aria-controls="roleNavigation"
+              aria-expanded="false" aria-label="Toggle workspace navigation">
+        <span aria-hidden="true">&#9776;</span>
+        <span class="ms-2">Menu</span>
+      </button>
+      <a class="brand-lockup" href="{{ url_for('main.index') }}">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>CareerGuide</span>
+      </a>
+    </div>
+    <aside class="role-sidebar collapse show" id="roleNavigation" aria-label="Workspace navigation">
+      <a class="brand-lockup sidebar-brand" href="{{ url_for('main.index') }}">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>CareerGuide</span>
+      </a>
+      <p class="sidebar-role">{{ role_label(workspace_role) }}</p>
+      <nav>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link {{ 'active' if request.endpoint and request.endpoint.endswith('.dashboard') }}" href="{{ url_for('main.dashboard_redirect') }}">Workspace home</a></li>
+          {% block role_navigation %}{% endblock %}
+        </ul>
+      </nav>
+      <a class="sidebar-public-link" href="{{ url_for('main.index') }}">View public home</a>
+      {% if current_user.is_authenticated %}
+        <form class="sidebar-logout" method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <p class="sidebar-user">Signed in as <strong>{{ current_user.name }}</strong></p>
+          <button class="btn btn-outline-primary w-100" type="submit">Log out</button>
+        </form>
+      {% endif %}
+    </aside>
+    <section class="role-main">
+      <header class="role-header d-flex justify-content-between align-items-start gap-3">
+        <div>
+          <p class="eyebrow mb-1">CareerGuide workspace</p>
+          <h1 class="h3 mb-0">{{ role_label(workspace_role) }}</h1>
+        </div>
+        {% if current_user.is_authenticated %}
+          {% set unread = unread_notifications() %}
+          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('notifications.index') }}">Notifications
+            {% if unread %}<span class="badge text-bg-primary ms-1">{{ unread }}</span>{% endif %}</a>
+        {% endif %}
+      </header>
+      <div class="role-content">
+        {% block role_content %}{% endblock %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

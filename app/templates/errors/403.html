@@ -1,0 +1,12 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Access denied | CareerGuide{% endblock %}
+
+{% block public_content %}
+  <section class="error-page container">
+    <p class="eyebrow">403 · Access restricted</p>
+    <h1>You do not have access to this page.</h1>
+    <p class="text-muted">The page may belong to a different account or role.</p>
+    <a class="btn btn-primary" href="{{ url_for('main.index') }}">Return to CareerGuide</a>
+  </section>
+{% endblock %}

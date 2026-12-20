@@ -1,0 +1,24 @@
+{% from "components/badges.html" import open_badge %}
+<article class="panel-card listing-card h-100">
+  <div class="d-flex justify-content-between align-items-start gap-2">
+    <div>
+      <h2 class="h5 mb-1"><a href="{{ url_for('student.listing_detail', kind=kind, listing_id=item.id) }}">{{ item.title }}</a></h2>
+      <p class="mb-2 text-muted">{{ item.employer_profile.company_name }}</p>
+    </div>
+    {% if item.id in applied_ids %}<span class="badge text-bg-success">Applied</span>{% endif %}
+  </div>
+  <p class="mb-2">
+    {% if item.category %}<span class="chip">{{ item.category }}</span>{% endif %}
+    {% if item.location %}<span class="chip">{{ item.location }}</span>{% endif %}
+    {% if kind == 'jobs' %}
+      <span class="chip">{{ item.job_type|replace('-', ' ')|title }}</span>
+      {% if item.experience_level %}<span class="chip">{{ item.experience_level|capitalize }} level</span>{% endif %}
+    {% elif item.duration_months %}
+      <span class="chip">{{ item.duration_months }} month{{ 's' if item.duration_months != 1 }}</span>
+    {% endif %}
+  </p>
+  <p class="small text-muted mb-1">
+    {% if kind == 'jobs' %}{{ salary_range(item.salary_min, item.salary_max) }}{% else %}{{ stipend_text(item.stipend) }}{% endif %}
+  </p>
+  <p class="small text-muted mb-0">Posted {{ item.created_at.strftime('%d %b %Y') }}</p>
+</article>

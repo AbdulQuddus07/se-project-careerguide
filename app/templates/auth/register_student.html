@@ -1,0 +1,19 @@
+{% extends "auth/_auth_card.html" %}
+{% from "components/forms.html" import form_field %}
+
+{% block title %}Student sign up | CareerGuide{% endblock %}
+
+{% block auth_content %}
+  <p class="eyebrow">For students and graduates</p>
+  <h1 class="h3">Create your student account</h1>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ form_field(form.name) }}
+    {{ form_field(form.email) }}
+    {{ form_field(form.password, "At least 8 characters, with letters and numbers.") }}
+    {{ form_field(form.confirm) }}
+    <button class="btn btn-primary w-100" type="submit">Create student account</button>
+  </form>
+  <p class="auth-switch">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a> ·
+    Hiring? <a href="{{ url_for('auth.register_employer') }}">Employer sign up</a></p>
+{% endblock %}

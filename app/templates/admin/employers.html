@@ -1,0 +1,69 @@
+{% extends "layouts/admin.html" %}
+{% block title %}Manage Employers · Admin · CareerGuide{% endblock %}
+
+{% block role_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-1">Employer Verification & Accounts</h1>
+    <p class="text-muted mb-0">Verify new employers so their listings appear publicly, or toggle account status.</p>
+  </div>
+  <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Company / Email</th>
+          <th>Industry</th>
+          <th>Verified</th>
+          <th>Active</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user, profile in employers %}
+        <tr>
+          <td>
+            <div class="fw-semibold">{{ profile.company_name if profile else 'No profile' }}</div>
+            <div class="small text-muted">{{ user.email }}</div>
+          </td>
+          <td>{{ profile.industry if profile and profile.industry else '-' }}</td>
+          <td>
+            {% if user.is_verified %}
+            <span class="badge bg-success">Verified</span>
+            {% else %}
+            <span class="badge bg-warning text-dark">Pending</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if user.is_active %}
+            <span class="badge bg-primary">Active</span>
+            {% else %}
+            <span class="badge bg-secondary">Inactive</span>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            {% if not user.is_verified %}
+            <form method="post" action="{{ url_for('admin.verify_employer', user_id=user.id) }}" class="d-inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-success btn-sm">Verify</button>
+            </form>
+            {% endif %}
+            <form method="post" action="{{ url_for('admin.toggle_employer', user_id=user.id) }}" class="d-inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-outline-secondary btn-sm">
+                {% if user.is_active %}Deactivate{% else %}Activate{% endif %}
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">No employers registered yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

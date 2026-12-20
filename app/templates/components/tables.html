@@ -1,0 +1,18 @@
+{% macro data_table(headers, rows, empty_message="No records to display.") -%}
+  <div class="table-responsive data-table-wrap">
+    <table class="table data-table align-middle mb-0">
+      <thead>
+        <tr>{% for header in headers %}<th scope="col">{{ header }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% if rows %}
+          {% for row in rows %}
+            <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+          {% endfor %}
+        {% else %}
+          <tr><td class="table-empty" colspan="{{ headers|length }}">{{ empty_message }}</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+{%- endmacro %}

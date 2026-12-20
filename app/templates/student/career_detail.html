@@ -1,0 +1,84 @@
+{% extends "layouts/student.html" %}
+
+{% block title %}{{ result.career.title }} | CareerGuide{% endblock %}
+
+{% macro skill_chips(items, css) %}
+  {% for s in items %}
+    <span class="skill-chip {{ css }}">{{ s.name }}{% if css == 'improve' %} ({{ s.student_level }} of {{ s.required_level }}){% endif %}</span>
+  {% endfor %}
+{% endmacro %}
+
+{% block role_content %}
+  <p><a href="{{ url_for('student.careers') }}">&larr; All career matches</a></p>
+  <div class="panel-card">
+    <div class="d-flex justify-content-between align-items-start gap-3">
+      <div>
+        <p class="eyebrow mb-1">{{ result.career.category }} · rank {{ rank }} of {{ total }}</p>
+        <h1 class="h3 mb-1">{{ result.career.title }}</h1>
+        <p class="text-muted mb-0">{{ result.career.description|replace("Sample data: ", "") }}</p>
+      </div>
+      <strong class="match-percent match-percent-lg">{{ result.percent|round(0)|int }}%</strong>
+    </div>
+    <div class="progress my-3" role="progressbar" aria-label="Match" aria-valuenow="{{ result.percent|round(0)|int }}" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar" style="width: {{ result.percent }}%"></div>
+    </div>
+    <p class="mb-1"><strong>Why this score:</strong> {{ result.explanation }}</p>
+    {% if salary %}<p class="small text-muted mb-0">{{ salary }}</p>{% endif %}
+  </div>
+
+  {% include "student/_rule_note.html" %}
+
+  <div class="row g-3 mt-1">
+    <div class="col-lg-6">
+      <div class="panel-card h-100">
+        <h2 class="h5">Score breakdown</h2>
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>Factor</th><th class="text-end">Your score</th><th class="text-end">Weight</th><th class="text-end">Points</th></tr></thead>
+          <tbody>
+            {% for name, c in result.components.items() %}
+              <tr>
+                <td>{{ labels[name] }}</td>
+                <td class="text-end">{{ (c.score * 100)|round(0)|int }}%</td>
+                <td class="text-end">{{ (c.weight * 100)|round(0)|int }}%</td>
+                <td class="text-end">{{ c.points|round(1) }}</td>
+              </tr>
+            {% endfor %}
+            <tr class="fw-bold"><td colspan="3">Total</td><td class="text-end">{{ result.percent }}</td></tr>
+          </tbody>
+        </table>
+        {% if result.matched_interests %}
+          <p class="small text-muted mt-3 mb-0">Matching interests: {{ result.matched_interests|join(", ") }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="panel-card h-100">
+        <h2 class="h5">Skills for this career</h2>
+        <h3 class="h6 text-success">You meet these</h3>
+        <p>{% if result.meets %}{{ skill_chips(result.meets, 'ok') }}{% else %}<span class="text-muted small">None yet.</span>{% endif %}</p>
+        <h3 class="h6 text-warning-emphasis">Improve these (your level of the level needed)</h3>
+        <p>{% if result.improve %}{{ skill_chips(result.improve, 'improve') }}{% else %}<span class="text-muted small">None.</span>{% endif %}</p>
+        <h3 class="h6 text-danger">Missing</h3>
+        <p class="mb-0">{% if result.missing %}{{ skill_chips(result.missing, 'missing') }}{% else %}<span class="text-muted small">Nothing missing.</span>{% endif %}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-card mt-3">
+    <h2 class="h5">Learning recommendations</h2>
+    {% if result.courses %}
+      <ul class="list-unstyled course-list mb-2">
+        {% for item in result.courses %}
+          <li>
+            <a href="{{ item.course.url }}" target="_blank" rel="noopener noreferrer">{{ item.course.title|replace("Sample: ", "") }}</a>
+            <span class="small text-muted d-block">{{ item.course.provider }} · {{ item.reason }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="small text-muted mb-0">These are links to free courses on other websites (sample data). Content and access are provided by each provider.</p>
+    {% else %}
+      <p class="text-muted mb-0">No course suggestions are available for this career yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}

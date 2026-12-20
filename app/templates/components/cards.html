@@ -1,0 +1,23 @@
+{% macro feature_card(title, description, number) -%}
+  <article class="feature-card h-100">
+    <span class="feature-number" aria-hidden="true">{{ number }}</span>
+    <h3>{{ title }}</h3>
+    <p class="mb-0">{{ description }}</p>
+  </article>
+{%- endmacro %}
+
+{% macro stat_card(title, value, description="") -%}
+  <article class="stat-card h-100">
+    <p class="stat-label">{{ title }}</p>
+    <p class="stat-value">{{ value }}</p>
+    {% if description %}<p class="stat-description mb-0">{{ description }}</p>{% endif %}
+  </article>
+{%- endmacro %}
+
+{% macro empty_state(title, message) -%}
+  <div class="empty-state-panel text-center">
+    <p class="eyebrow">Nothing here yet</p>
+    <h2 class="h5 mt-2">{{ title }}</h2>
+    <p class="text-muted mb-0">{{ message }}</p>
+  </div>
+{%- endmacro %}
