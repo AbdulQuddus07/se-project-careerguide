@@ -6,21 +6,25 @@ if os.environ.get("VERCEL"):
     if not db_url or db_url.startswith("sqlite"):
         os.environ["DATABASE_URL"] = "sqlite:////tmp/careerguide.db"
     os.environ.setdefault("UPLOAD_FOLDER", "/tmp/uploads")
+    os.environ.setdefault("LOG_FOLDER", "/tmp/logs")
 
 from app import create_app
 from app.extensions import db
 
 app = create_app()
+_VERCEL_DB_READY = False
 
-if os.environ.get("VERCEL"):
-    with app.app_context():
-        db.create_all()
-        try:
-            from app.models import User
 
-            if User.query.count() == 0:
-                from seed import seed
+@app.before_request
+def _ensure_vercel_db():
+    global _VERCEL_DB_READY
+    if not os.environ.get("VERCEL") or _VERCEL_DB_READY:
+        return
+    db.create_all()
+    from app.models import User
 
-                seed()
-        except Exception:
-            pass
+    if User.query.count() == 0:
+        from seed import seed
+
+        seed()
+    _VERCEL_DB_READY = True
