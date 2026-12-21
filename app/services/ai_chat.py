@@ -201,15 +201,7 @@ def ask_assistant(
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     openrouter_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
 
-    if gemini_key:
-        try:
-            reply_text = _call_gemini(clean_msg, clean_history, system_prompt, gemini_key)
-            if reply_text:
-                provider_used = "google-gemini"
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
-            reply_text = None
-
-    if not reply_text and groq_key:
+    if groq_key:
         try:
             reply_text = _call_openai_compatible(
                 "https://api.groq.com/openai/v1/chat/completions",
@@ -221,6 +213,14 @@ def ask_assistant(
             )
             if reply_text:
                 provider_used = "groq"
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
+            reply_text = None
+
+    if not reply_text and gemini_key:
+        try:
+            reply_text = _call_gemini(clean_msg, clean_history, system_prompt, gemini_key)
+            if reply_text:
+                provider_used = "google-gemini"
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
             reply_text = None
 
