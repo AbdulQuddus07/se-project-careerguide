@@ -22,8 +22,12 @@ class Config:
         os.getenv("SESSION_COOKIE_SECURE", "false").lower() == "true"
     )
     ENABLE_LLM = os.getenv("ENABLE_LLM", "false").lower() == "true"
-    UPLOAD_FOLDER = str(BASE_DIR / "uploads")
-    LOG_FOLDER = str(BASE_DIR / "logs")
+    UPLOAD_FOLDER = os.environ.get("UPLOAD_FOLDER") or (
+        "/tmp/uploads" if os.environ.get("VERCEL") else str(BASE_DIR / "uploads")
+    )
+    LOG_FOLDER = os.environ.get("LOG_FOLDER") or (
+        "/tmp/logs" if os.environ.get("VERCEL") else str(BASE_DIR / "logs")
+    )
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024
     PERMANENT_SESSION_LIFETIME = timedelta(hours=2)
     RATELIMIT_ENABLED = True

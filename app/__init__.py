@@ -10,7 +10,10 @@ from app.extensions import csrf, db, limiter, login_manager, migrate
 
 def create_app(config_class: type[Config] = Config) -> Flask:
     """Create and configure the CareerGuide Flask application."""
-    app = Flask(__name__)
+    app_kwargs = {}
+    if os.environ.get("VERCEL"):
+        app_kwargs["instance_path"] = "/tmp/instance"
+    app = Flask(__name__, **app_kwargs)
     app.config.from_object(config_class)
     if not app.config.get("SECRET_KEY"):
         raise RuntimeError("SECRET_KEY must be configured before starting CareerGuide.")
