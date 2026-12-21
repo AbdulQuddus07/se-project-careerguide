@@ -85,7 +85,7 @@ def _call_gemini(prompt: str, history: list[dict], system_prompt: str, api_key: 
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=12) as resp:
+    with urllib.request.urlopen(req, timeout=6) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     candidates = data.get("candidates") or []
     if not candidates:
@@ -122,7 +122,7 @@ def _call_openai_compatible(
         headers=headers,
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=12) as resp:
+    with urllib.request.urlopen(req, timeout=6) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     choices = data.get("choices") or []
     if not choices:
