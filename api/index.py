@@ -26,5 +26,5 @@ def _ensure_vercel_db():
     if User.query.count() == 0:
         from seed import seed
 
-        seed()
+        seed(app)
     _VERCEL_DB_READY = True
